@@ -1,0 +1,10 @@
+{
+  "name": "Metro Siqnalizasiya Viktorinası",
+  "short_name": "Metro Quiz",
+  "start_url": "/Test_suallari/metro-mini-oyun.html",
+  "scope": "/Test_suallari/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "180 suallıq metro siqnalizasiya qaydaları viktorinası və mini-oyun"
+}
