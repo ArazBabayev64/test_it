@@ -1,10 +1,27 @@
+
 {
-  "name": "Metro Siqnalizasiya Viktorinası",
-  "short_name": "Metro Quiz",
-  "start_url": "/Test_suallari/metro-mini-oyun.html",
-  "scope": "/Test_suallari/",
+  "name": "Metropoliten işarəvermə qaydaları",
+  "short_name": "Metro Mini Oyun",
+  "description": "Metropoliten işarəvermə qaydalarını öyrənmək üçün oyun",
+  "start_url": "./metro-mini-oyun.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "description": "180 suallıq metro siqnalizasiya qaydaları viktorinası və mini-oyun"
+  "lang": "az",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
