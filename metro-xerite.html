@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Bakı metrosu — interaktiv xəritə</title>
+<meta name="claude:search" content="Bakı metrosunun interaktiv xətt xəritəsi. Qırmızı, Yaşıl və Bənövşəyi xətlərin stansiyalarına toxunub açılış ilini görmək və iki stansiya arasında dayanacaq sayı və keçidləri hesablamaq olar. Metro sxemi, marşrut planlayıcısı.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#FBFAF7;--card:#fff;--ink:#1B2A41;--mut:#4A5568;--bd:#DDD8CC;--r:#C62828;--g:#2E7D32;--p:#7B1FA2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181F;--card:#1E242E;--ink:#EEF1F6;--mut:#AAB4C3;--bd:#333C4A;--r:#EF5350;--g:#66BB6A;--p:#BA68C8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181F;--card:#1E242E;--ink:#EEF1F6;--mut:#AAB4C3;--bd:#333C4A;--r:#EF5350;--g:#66BB6A;--p:#BA68C8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:28px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.stats{display:flex;gap:8px;margin-bottom:16px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;margin-bottom:12px}
+.chips button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--c);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--c);color:#fff}
+.meta{color:var(--mut);font-size:13px;margin:0 0 8px}
+ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px 14px}
+li{position:relative}
+li::before{content:"";position:absolute;left:9px;width:5px;top:0;bottom:0;background:var(--lc)}
+li:first-child::before{top:50%}li:last-child::before{bottom:50%}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:44px;background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dot{width:23px;height:23px;box-sizing:border-box;border-radius:50%;border:5px solid var(--lc);background:var(--card);flex:none}
+.badge{margin-left:auto;font-size:11px;font-weight:600;color:#fff;background:var(--bc);border-radius:20px;padding:2px 8px}
+.info{display:none;margin:0 0 8px 37px;font-size:13px;color:var(--mut)}
+li.open .info{display:block}
+li.open .dot{background:var(--lc)}
+.card{margin-top:20px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+select{width:100%;min-height:44px;margin-bottom:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink);font:inherit;padding:0 10px}
+label{font-size:13px;color:var(--mut)}
+#res{margin-top:10px}
+.sum{font-weight:600;margin-bottom:8px}
+.step{display:flex;align-items:center;gap:10px;padding:5px 0 5px 10px;border-left:5px solid var(--lc);font-size:15px}
+.note{margin-top:16px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Bakı metrosu</h1>
+<p class="sub">Xətt seçin, stansiyaya toxunub məlumat görün və marşrutu hesablayın.</p>
+<div class="stats"><div><b>27</b><span>stansiya</span></div><div><b>40,7 km</b><span>ümumi uzunluq</span></div><div><b>1967</b><span>ilk açılış</span></div></div>
+<div class="chips" id="chips"></div>
+<p class="meta" id="meta"></p>
+<ol id="list"></ol>
+<section class="card">
+<h2>Marşrut hesablayıcı</h2>
+<label for="a">Haradan</label><select id="a"></select>
+<label for="b">Haraya</label><select id="b"></select>
+<div id="res"></div>
+</section>
+<p class="note">Mənbələr: Vikipediya və Bakı Metropoliteninin açıqlamaları. 2026-cı ilin avqustundan Qırmızı və Yaşıl xətlərin ayrılması işləri gedir və həmin müddətdə 28 May ilə Nizami arasında birbaşa qatar əlaqəsi olmur (1news.az, 14 avqust 2026). Hesablayıcı bunu nəzərə almır, yalnız dayanacaq sayını və keçidləri göstərir.</p>
+</main>
+<script>
+var L={
+red:{n:'Qırmızı',c:'var(--r)',info:'13 stansiya · 20,1 km · 1967',s:[['has','Həzi Aslanov',2002],['ehm','Əhmədli',1989],['xal','Xalqlar Dostluğu',1989],['nef','Neftçilər',1972],['qar','Qara Qarayev',1972],['kor','Koroğlu',1972],['uld','Ulduz',1970],['bak','Bakmil',1979],['nar','Nəriman Nərimanov',1967],['gen','Gənclik',1967],['28m','28 May',1967,'green','Yaşıl xəttə keçid'],['sah','Sahil',1967],['ice','İçərişəhər',1967]]},
+green:{n:'Yaşıl',c:'var(--g)',info:'10 stansiya + 28 May · 14,5 km · 1976',s:[['xet','Xətai',1968],['cac','Cəfər Cabbarlı',1993],['28m','28 May',1967,'red','Qırmızı xəttə keçid'],['niz','Nizami',1976],['elm','Elmlər Akademiyası',1985],['ins','İnşaatçılar',1985],['20y','20 Yanvar',1985],['mem','Memar Əcəmi',1985,'purple','Bənövşəyi xəttə keçid'],['nes','Nəsimi',2008],['aza','Azadlıq prospekti',2009],['der','Dərnəgül',2011]]},
+purple:{n:'Bənövşəyi',c:'var(--p)',info:'4 stansiya · 6,1 km · 2016',s:[['mem2','Memar Əcəmi-2',2016,'green','Yaşıl xəttə keçid'],['avt','Avtovağzal',2016],['8no','8 Noyabr',2021],['xoc','Xocəsən',2022]]}
+};
+var S={},adj={},cur='red';
+Object.keys(L).forEach(function(k){L[k].s.forEach(function(x,i){S[x[0]]=S[x[0]]||{name:x[1],year:x[2]};adj[x[0]]=adj[x[0]]||[];if(i){var p=L[k].s[i-1][0];adj[x[0]].push(p);adj[p]=adj[p]||[];adj[p].push(x[0])}})});
+adj.mem.push('mem2');adj.mem2.push('mem');
+function lineOf(u,v){for(var k in L){var ids=L[k].s.map(function(x){return x[0]});var i=ids.indexOf(u),j=ids.indexOf(v);if(i>=0&&j>=0&&Math.abs(i-j)==1)return k}return null}
+function show(k){cur=k;var d=L[k];document.getElementById('meta').textContent=d.n+' xətt: '+d.info;
+document.querySelectorAll('#chips button').forEach(function(b){b.className=b.dataset.l==k?'on':''});
+var ol=document.getElementById('list');ol.style.setProperty('--lc',d.c);ol.innerHTML='';
+d.s.forEach(function(x){var li=document.createElement('li');li.style.setProperty('--lc',d.c);
+var t=x[3]?'<span class="badge" style="--bc:'+L[x[3]].c+'">keçid</span>':'';
+li.innerHTML='<button class="st"><span class="dot"></span><span>'+x[1]+'</span>'+t+'</button><div class="info">Açılış ili: '+x[2]+(x[4]?'<br>'+x[4]:'')+'</div>';
+li.firstChild.onclick=function(){li.classList.toggle('open')};ol.appendChild(li)})}
+var ch=document.getElementById('chips');
+Object.keys(L).forEach(function(k){var b=document.createElement('button');b.dataset.l=k;b.textContent=L[k].n;b.style.setProperty('--c',L[k].c);b.onclick=function(){show(k)};ch.appendChild(b)});
+var A=document.getElementById('a'),B=document.getElementById('b');
+Object.keys(L).forEach(function(k){var g=document.createElement('optgroup');g.label=L[k].n+' xətt';L[k].s.forEach(function(x){if(k=='green'&&x[0]=='28m')return;var o=document.createElement('option');o.value=x[0];o.textContent=x[1];g.appendChild(o)});A.appendChild(g);B.appendChild(g.cloneNode(true))});
+A.value='der';B.value='ice';
+function route(){var a=A.value,b=B.value,r=document.getElementById('res');
+if(a==b){r.innerHTML='<div class="sum">Eyni stansiyadır.</div>';return}
+var prev={},q=[a];prev[a]=null;
+while(q.length){var u=q.shift();if(u==b)break;adj[u].forEach(function(v){if(!(v in prev)){prev[v]=u;q.push(v)}})}
+var path=[],n=b;while(n){path.unshift(n);n=prev[n]}
+var stops=0,tr=0,last=null,lines=[null];
+for(var i=1;i<path.length;i++){var l=lineOf(path[i-1],path[i]);lines.push(l||last);if(l){stops++;if(last&&l!=last)tr++;last=l}}
+var html='<div class="sum">'+stops+' dayanacaq · '+(tr?tr+' keçid':'keçidsiz')+'</div>';
+path.forEach(function(id,i){var k=lines[i]||lines[1];html+='<div class="step" style="--lc:'+L[k].c+'">'+S[id].name+'</div>'});
+r.innerHTML=html}
+A.onchange=route;B.onchange=route;
+show('red');route();
+</script>
+</body>
+</html>
