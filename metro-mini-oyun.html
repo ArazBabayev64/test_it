@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="./manifest.json">
     <title>Avtovağzal st. A. Babayev</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,19 +20,16 @@
             font-size: var(--app-font-size);
             -webkit-tap-highlight-color: transparent;
         }
-        /* Rəqəmlərin qırmızı/koral rənglə vurğulanması */
         .num-highlight {
             color: #f87171;
             font-weight: 600;
         }
-        /* Axtarış zamanı tapılan sözlərin vurğulanması */
         mark.search-mark {
             background-color: rgba(249, 115, 22, 0.35);
             color: #fde68a;
             border-radius: 3px;
             padding: 0 2px;
         }
-        /* Mövzu/Sual kartı: tünd fon və sol narıncı xətt */
         .q-card {
             background-color: #1e293b;
             border-left: 5px solid #f97316;
@@ -45,7 +40,6 @@
         .q-card:active {
             transform: scale(0.996);
         }
-        /* Hamar accordion açılma animasiyası */
         .accordion-content {
             display: grid;
             grid-template-rows: 0fr;
@@ -63,12 +57,10 @@
         .q-card.open .chevron-icon {
             transform: rotate(180deg);
         }
-        /* Üst panelin altındakı narıncı xətt */
         .header-section {
             background-color: #111827;
             border-bottom: 3px solid #f97316;
         }
-        /* Mini-oyun canvas */
         #gameCanvas {
             display: block;
             width: 100%;
@@ -97,20 +89,18 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Üst Başlıq və İdarəetmə Paneli -->
     <header class="header-section sticky top-0 z-30 px-4 pt-4 pb-4 shadow-xl">
         <div class="max-w-2xl mx-auto">
             <h1 class="text-white font-bold text-xl sm:text-2xl tracking-tight mb-3">
                 Avtovağzal st. A. Babayev
             </h1>
 
-            <!-- Axtarış və Şrift Ölçüsü Düymələri -->
             <div class="flex items-center gap-2 mb-3">
                 <div class="relative flex-1">
                     <input
                         type="text"
                         id="searchInput"
-                        placeholder="Axtar: sürət, avtovağzal st, svetofor..."
+                        placeholder="Axtar: sürət, tunel, dielektrik, svetofor..."
                         class="w-full bg-white text-gray-900 placeholder-gray-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none focus:ring-2 focus:ring-orange-400 shadow-inner"
                         autocomplete="off"
                     >
@@ -132,12 +122,11 @@
                 >A+</button>
             </div>
 
-            <!-- Tab Düymələri -->
             <div class="grid grid-cols-3 gap-2">
                 <button
                     id="tabQuestions"
                     class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-white text-gray-900 border border-white shadow truncate"
-                >Suallar (180)</button>
+                >Suallar (305)</button>
                 <button
                     id="tabQuiz"
                     class="rounded-full py-2.5 px-2 font-semibold text-xs sm:text-sm transition-all bg-transparent text-white border border-white/80 hover:bg-white/10 truncate"
@@ -150,11 +139,23 @@
         </div>
     </header>
 
-    <!-- Əsas Məzmun -->
     <main class="flex-1 px-4 py-5 max-w-2xl w-full mx-auto">
 
         <!-- SUALLAR BÖLMƏSİ -->
         <section id="questionsSection">
+            <!-- Kateqoriya filtrləri -->
+            <div id="categoryFilterBar" class="flex flex-wrap gap-2 mb-3">
+                <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-white transition">
+                    Hamısı (305)
+                </button>
+                <button type="button" data-cat="signalling" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 transition">
+                    İşarəvermə (1–180)
+                </button>
+                <button type="button" data-cat="tunnel_safety" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 transition">
+                    Tunelə keçid, ƏM və YTX (181–305)
+                </button>
+            </div>
+
             <div class="flex items-center justify-between gap-2 mb-4">
                 <p id="searchStatusText" class="text-slate-400 leading-snug" style="font-size: 0.9em;">
                     Sualın adına toxunun, variantlar açılsın. Düzgün cavab yaşıl rənglə işarələnib.
@@ -164,23 +165,19 @@
                 </span>
             </div>
 
-            <div id="questionsContainer" class="flex flex-col gap-3">
-                <!-- JavaScript ilə dinamik yaradılır -->
-            </div>
+            <div id="questionsContainer" class="flex flex-col gap-3"></div>
 
             <div id="noResultsMsg" class="hidden text-center py-10 text-slate-400 bg-[#1e293b]/60 rounded-2xl border border-slate-700 mt-3">
                 Axtarışınıza uyğun sual və ya cavab tapılmadı.
             </div>
 
             <footer class="mt-6 pt-2 text-slate-400 leading-relaxed" style="font-size: 0.85em;">
-                1–180 nömrəli suallar və cavab açarı yüklənmiş test vərəqlərinə əsasən hazırlanıb. Rəqəmlər qırmızı ilə vurğulanıb.
+                1–305 nömrəli suallar və cavab açarı yüklənmiş test vərəqlərinə əsasən hazırlanıb. Rəqəmlər qırmızı ilə vurğulanıb.
             </footer>
         </section>
 
         <!-- VİKTORİNA BÖLMƏSİ -->
         <section id="quizSection" class="hidden">
-
-            <!-- Rejim Seçimi Ekranı -->
             <div id="quizSetupView" class="space-y-4">
                 <div class="q-card p-5">
                     <div class="flex items-start justify-between gap-3 mb-2">
@@ -191,11 +188,9 @@
                         <button
                             id="soundToggleBtn"
                             class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-white hover:bg-slate-700 transition"
-                            title="Səs effektlərini aç/bağla"
                         >🔊 Səs: ON</button>
                     </div>
 
-                    <!-- Rekord və Rütbə kartı -->
                     <div class="grid grid-cols-2 gap-2.5 my-4">
                         <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3">
                             <div class="text-xs text-slate-400">Rekord (Best Score)</div>
@@ -207,7 +202,16 @@
                         </div>
                     </div>
 
-                    <!-- Taymer seçimi -->
+                    <!-- Viktorina kateqoriya seçimi -->
+                    <div class="mb-4">
+                        <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Kateqoriya</div>
+                        <select id="quizCategorySelect" class="w-full bg-slate-900 text-white border border-slate-600 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-orange-400">
+                            <option value="all">Bütün suallar (1–305)</option>
+                            <option value="signalling">İşarəvermə (1–180)</option>
+                            <option value="tunnel_safety">Tunelə keçid, ƏM və YTX (181–305)</option>
+                        </select>
+                    </div>
+
                     <div class="mb-4">
                         <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Sual taymeri</div>
                         <div id="timerSelector" class="grid grid-cols-4 gap-2">
@@ -225,7 +229,7 @@
                         >
                             <div>
                                 <div class="text-white font-semibold">Təsadüfi 20 sual</div>
-                                <div class="text-slate-400 text-xs mt-0.5">180 sual arasından qarışıq 20 test sualı</div>
+                                <div class="text-slate-400 text-xs mt-0.5">Seçilmiş kateqoriyadan qarışıq 20 test sualı</div>
                             </div>
                             <span class="text-orange-400 font-bold text-lg">→</span>
                         </button>
@@ -235,8 +239,8 @@
                             class="w-full text-left px-4 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 transition flex items-center justify-between"
                         >
                             <div>
-                                <div class="text-white font-semibold">Bütün suallar (180)</div>
-                                <div class="text-slate-400 text-xs mt-0.5">Ardıcıl olaraq 1-dən 180-ə qədər tam sınaq</div>
+                                <div id="startAllTitle" class="text-white font-semibold">Bütün suallar (305)</div>
+                                <div class="text-slate-400 text-xs mt-0.5">Seçilmiş kateqoriyanın tam sınağı</div>
                             </div>
                             <span class="text-orange-400 font-bold text-lg">→</span>
                         </button>
@@ -264,14 +268,13 @@
                 </div>
             </div>
 
-            <!-- Aktiv Viktorina Ekranı -->
             <div id="quizActiveView" class="hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <button id="backToMenuBtn" class="text-xs sm:text-sm text-slate-300 hover:text-white bg-slate-800 px-3 py-1.5 rounded-full border border-slate-600 transition">
                         ← Rejimlər
                     </button>
                     <div class="flex items-center gap-2">
-                        <span id="livesDisplay" class="text-red-400 font-bold tracking-widest text-sm sm:text-base" title="Qalan can">♥♥♥</span>
+                        <span id="livesDisplay" class="text-red-400 font-bold tracking-widest text-sm sm:text-base">♥♥♥</span>
                         <span id="timerDisplay" class="bg-slate-800 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-full font-bold text-xs sm:text-sm">30s</span>
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -282,7 +285,6 @@
                     </div>
                 </div>
 
-                <!-- İrəliləyiş və Rütbə sətri -->
                 <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
                     <span id="quizProgressText">Sual 1 / 20</span>
                     <span id="liveRankText" class="text-green-400 font-semibold">Rütbə: Stajçı</span>
@@ -291,7 +293,6 @@
                     <div id="quizProgressBar" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%;"></div>
                 </div>
 
-                <!-- Sual Kartı -->
                 <div class="q-card p-4 sm:p-5 mb-4">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <div id="quizQuestionMeta" class="text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -307,12 +308,9 @@
                         Sual mətni...
                     </h2>
 
-                    <div id="quizOptionsContainer" class="flex flex-col gap-2.5">
-                        <!-- Dinamik variant düymələri -->
-                    </div>
+                    <div id="quizOptionsContainer" class="flex flex-col gap-2.5"></div>
 
-                    <div id="quizFeedbackBox" class="hidden mt-4 p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 leading-relaxed" style="font-size: 0.93em;">
-                    </div>
+                    <div id="quizFeedbackBox" class="hidden mt-4 p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 leading-relaxed" style="font-size: 0.93em;"></div>
                 </div>
 
                 <button
@@ -321,16 +319,13 @@
                 >Növbəti sual →</button>
             </div>
 
-            <!-- Nəticə Ekranı -->
             <div id="quizResultView" class="hidden q-card p-6 text-center">
                 <div id="resultEmoji" class="text-5xl mb-2">🏆</div>
                 <h2 id="resultTitle" class="text-2xl font-bold text-white mb-1">Viktorina bitdi!</h2>
                 <div id="resultRankBadge" class="inline-block px-4 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/50 font-bold text-sm mb-3">
                     Rütbə: Stajçı
                 </div>
-                <p id="resultSummaryText" class="text-slate-300 mb-5 leading-relaxed">
-                    Nəticəniz hesablandı.
-                </p>
+                <p id="resultSummaryText" class="text-slate-300 mb-5 leading-relaxed">Nəticəniz hesablandı.</p>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-md mx-auto mb-6">
                     <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-700">
@@ -362,7 +357,6 @@
                     >Rejimlərə qayıt</button>
                 </div>
             </div>
-
         </section>
 
         <!-- MİNİ-OYUN BÖLMƏSİ -->
@@ -381,7 +375,6 @@
                     >🔊</button>
                 </div>
 
-                <!-- Oyun göstəriciləri -->
                 <div class="grid grid-cols-4 gap-2 mb-3 text-center">
                     <div class="bg-slate-900/80 border border-slate-700 rounded-xl py-2 px-1">
                         <div class="text-[11px] text-slate-400">Xal</div>
@@ -401,51 +394,33 @@
                     </div>
                 </div>
 
-                <!-- Canvas -->
                 <canvas id="gameCanvas"></canvas>
 
-                <!-- Status mesajı -->
                 <div id="gameStatusMsg" class="mt-3 text-center text-xs sm:text-sm font-medium text-slate-200 bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-2">
                     "Başla" düyməsinə toxun və ya klaviaturada → (sürətlən), ← (əyləc), Space (təcili tormoz) işlət.
                 </div>
 
-                <!-- İdarəetmə düymələri -->
                 <div class="grid grid-cols-3 gap-2.5 mt-3">
-                    <button
-                        id="btnBrake"
-                        type="button"
-                        class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 active:bg-slate-600 border border-slate-600 text-amber-300 select-none transition"
-                    >◀ Əyləc</button>
-                    <button
-                        id="btnEmergency"
-                        type="button"
-                        class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-red-600 hover:bg-red-500 active:bg-red-700 border border-red-400 text-white select-none shadow transition"
-                    >■ Təcili tormoz</button>
-                    <button
-                        id="btnAccel"
-                        type="button"
-                        class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-green-600 hover:bg-green-500 active:bg-green-700 border border-green-400 text-white select-none shadow transition"
-                    >Sürətlən ▶</button>
+                    <button id="btnBrake" type="button" class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 active:bg-slate-600 border border-slate-600 text-amber-300 select-none transition">◀ Əyləc</button>
+                    <button id="btnEmergency" type="button" class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-red-600 hover:bg-red-500 active:bg-red-700 border border-red-400 text-white select-none shadow transition">■ Təcili tormoz</button>
+                    <button id="btnAccel" type="button" class="py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-green-600 hover:bg-green-500 active:bg-green-700 border border-green-400 text-white select-none shadow transition">Sürətlən ▶</button>
                 </div>
 
-                <button
-                    id="btnGameRestart"
-                    type="button"
-                    class="w-full mt-3 py-3 rounded-xl font-bold text-sm bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white shadow transition"
-                >Başla / Yenidən başla</button>
+                <button id="btnGameRestart" type="button" class="w-full mt-3 py-3 rounded-xl font-bold text-sm bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white shadow transition">
+                    Başla / Yenidən başla
+                </button>
             </div>
         </section>
 
     </main>
 
     <script>
-        /* =========================================================
-           1. TAM 180 SUAL VƏ CAVAB AÇARI
-           Əl ilə düzəlişlər daxil edilib:
-           7->A, 24->C, 57->C, 75->C, 167->A,
-           49 ("sağında" düzəlişi), 172 ("yandırılması"), 6 (boş E bəndi çıxarılıb).
-           ========================================================= */
-        const questionsData = [
+        const CAT_LABELS = {
+            signalling: "İşarəvermə (1–180)",
+            tunnel_safety: "Tunelə keçid, ƏM və YTX (181–305)"
+        };
+
+        const rawQuestions180 = [
             { id: 1, q: "0.040-dan artıq maillikdə maneə yeri necə çəpərlənir?", o: ["75m", "Hər iki tərəfdən 75m", "Hər iki tərəfdən 50m", "Yol mənzilinin bağlanıb-bağlanmamasından asılı olmayaraq hər iki tərəfə 75m."], a: "D" },
             { id: 2, q: "“Diqqət adamlar var” işarəsi necə verilir?", o: ["Bir qısa, bir uzun", "Sayıqlıq", "Qatar istiqamətdə ağ-şəffaf işıqlı əl fənərinin qatar gələn istiqamətdə tutur", "Ağ-şəffaf işıqlı."], a: "C" },
             { id: 3, q: "İşarə nəyə xidmət edir?", o: ["Qatarların hərəkət təhlükəsizliyinin təmin olunmasına və qatarların hərəkətinin və manevr işinin dəqiq təşkilinə xidmət edir", "İşarə əmridir", "İşarələr görünən və səs işarələrinə bölünür", "İşarə göstəriciləri və işarə nişanları işarələrin verilməsi üçün xidmət edir."], a: "A" },
@@ -465,7 +440,7 @@
             { id: 17, q: "Aşağıdakılardan hansılar daimi işarə nişanlarına aiddir?", o: ["ALİ və svetoforlar", "SAT-ALİ", "Hüdud dirəyi, hüdud tamaşası, stansiyanın sərhədi, “S” telefon işarə nişanı", "İki tərəfi qırmızı, bir tərəfi sarı, digər tərəfi yaşıl rəngli lövhə."], a: "C" },
             { id: 18, q: "Avtobloklama svetoforunun hansı göstəricisi onun normal vəziyyətidir?", o: ["Qadağanedici", "Normal vəziyyəti yoxdur", "SAT-ALİ zamanı göy işarəsi", "İcazəverici."], a: "D" },
             { id: 19, q: "Avtobloklama svetoforu hansı svetofordur?", o: ["Avtomat rejimi olan svetofor", "Avtomat təsirli", "İşarə göstəricisi icazə verici olan svetofor", "Yarımavtomat təsirli."], a: "B" },
-            { id: 20, q: "Birinci xəbərdarlıq işarəsi necə verilir?", o: ["Qəza və işçi işıqlarının yandırılması ilə", "Qəza işıqlarının 5 san söndürüb yandırmaqla", "İşçi işıqlarını 5 san müddətində 2 dəfə söndürüb yandırmaqla", "İşçi işıqlarını 5 san müddətində 2 dəfə yandırmaqla."], a: "C" },
+            { id: 20, q: "Birinci xəbərdarlıq işarəsi necə verilir?", o: ["Qəza və işçi işıqlarının yandırılması ilə", "Qəza işıqlarının 5 san söndürüb yandırmaqla", "İşçi işıqlarını 5 san müddətində 2 dəfə söndürüb yandırmaqla", "İşçi işıqlarını 5 san müddətində 2 dəfə söndürüb yandırmaqla."], a: "C" },
             { id: 21, q: "Birinci xəbərdarlıq işarəsini kim verir?", o: ["Stansiya rəisi", "Qatar dispetçeri", "Stansiya növbətçisi", "Mərkəzləşmə məntəqə növbətçisi."], a: "C" },
             { id: 22, q: "Birinci xəbərdarlıq işarəsi nə zaman verilir?", o: ["Vaxt işarəsindən 10 dəq sonra", "İkinci xəbərdarlıq işarəsindən 10 dəq qabaq", "Birinci xəbərdarlıq işarəsindən 10 dəq sonra", "Vaxt işarəsindən sonra."], a: "A" },
             { id: 23, q: "Birinci xəbərdarlıq işarəsinin tələbi nədir?", o: ["Təmas rels gərginlik altındadır", "İşləri tamamlamaq", "İşləri dayandırıb və adamların tuneldən çıxmasını tələb edir", "İşçiləri telefon rabitəsinə çağırmaq."], a: "C" },
@@ -558,7 +533,7 @@
             { id: 110, q: "“Manevrdən hərəkət tərkibi” verilən işarədən “əks istiqamətdə” hərəkət etsin səs işarəsi necə verilir?", o: ["İki uzun səs işarəsi", "Bir uzun səs işarəsi", "Bir uzun iki qısa", "Üç qısa."], a: "A" },
             { id: 111, q: "Manevrdən hərəkət tərkibi verilən işarəyə tərəf hərəkət etsin səs işarəsi necə verilir?", o: ["Bir uzun səs işarəsi", "İki uzun səs işarəsi", "Üç qısa", "Bir uzun iki qısa."], a: "A" },
             { id: 112, q: "Manevrdən hərəkət tərkibi verilən işarəyə tərəf hərəkət etsin əl işarəsi necə verilir?", o: ["Depo və park yollarında açıq vəziyyətdə sarı bayraq, əl diski baş üzərindən sağa-sola; gecə və tunellərdə şəffaf-ağ işıqlı əl fənəri", "Depo və park yollarında açıq vəziyyətdə qırmızı bayraq, əl diski baş üzərində sağa-sola", "Gecə və tunellərdə şəffaf-ağ işıqlı əl fənəri", "Bayraqlar, əl diski, şəffaf ağ işıqlı əl fənəri baş üzərində sağa-sola."], a: "A" },
-            { id: 113, q: "Manevrdən hərəkət tərkibi verilən işarədən əks istiqamətdə hərəkət etsin əl işarəsi necə verilir?", o: ["Depo və park yollarında açıq vəziyyətdə sarı bayrağı, əl diskini ayaqlar qarşısında sağa-sola, gecə və tunellərdə şəffaf-ağ işıqlı əl fənəri", "Gecə və tunellərdə açıq vəziyyətdə qırmızı bayrağı, əl diskini ayaqlar qarşısında sağa-sola", "Bayraqlar, əl diski, şəffaf-ağ işıqlı əl fənəri baş üzərində sağa-sola", "Depo və park yollarında sürəti azalt, sağa-sola hərəkət et."], a: "A" },
+            { id: 113, q: "Manevrdən hərəkət tərkibi verilən işarədən əks istiqamətdə hərəkət etsin əl işarəsi necə verilir?", o: ["Depo və park yollarında açıq vəziyyətdə sarı bayrağı, əl diskini ayaqlar qarşısında sağa-sola, gecə və tunellərdə şəffaf-ağ işıqlı əl fənəri", "Gecə və tunellərdə açıq vəziyyətdə qırmızı bayrağı, əl diskini ayaqlar qarşısında sağa-sola", "Bayraqlar, əl diski, şəffaf ağ işıqlı əl fənəri baş üzərində sağa-sola", "Depo və park yollarında sürəti azalt, sağa-sola hərəkət et."], a: "A" },
             { id: 114, q: "Manevrdən hərəkət tərkibi verilən işarədən əks istiqamətdə hərəkət etsin işarəsini düzgün anladığını maşinist necə təsdiq edir?", o: ["İki uzun", "Bir uzun", "Üç qısa", "İki uzun, bir qısa."], a: "A" },
             { id: 115, q: "Manevr svetoforu hansı svetofordur?", o: ["Manevr hərəkətinə icazə verir və ya qadağan edir", "Sürəti artırmağa icazə verir və ya qadağan edir", "Dayan işarəni keçmək qadağandır", "Müstəqil svetofor."], a: "A" },
             { id: 116, q: "Manevr svetoforunun icazəverici göstəricisi hansıdır?", o: ["Bir ağ-bəyaz", "Göy", "Qırmızı", "Sarı, yaşıl."], a: "A" },
@@ -626,15 +601,152 @@
             { id: 178, q: "Stansiyadan dayanmadan keçən elektrik qatarının dayandırılması üçün HSM və ya HSQY hansı işarəni verməlidir?", o: ["Dayan! Dairəvi əl diskinin qırmızı tərəfi ilə dairə boyunca hərəkət etdirmək", "Dayan! Dairəvi əl diskinin ağ üzündə qara dairə olan dairə boyunca hərəkət etdirmək", "QD göstərişi ilə maşinist özü hərəkət etməli", "İşarə vermək qadağandır."], a: "A" },
             { id: 179, q: "Yaşıl və ya sarı rəngli işığı olan fənərlər tuneldən hansı hündürlükdə asılır?", o: ["2 m.", "1,5 m.", "1,8 m.", "1,3 m."], a: "A" },
             { id: 180, q: "Yaşıl rəngli işığı olan fənərlər təhlükəli yerin sərhədindən nəyə görə 100 m. məsafədə quraşdırılır?", o: ["Yolun uzunluğuna görə", "Elektrik hərəkət qatarlarının sayına görə", "Elektrik hərəkət qatarlarının vaqonlarının sayına görə", "Sürət məhdudiyyəti olan yerdə."], a: "C" }
-        ];
+        ].map(item => ({ ...item, cat: "signalling" }));
+
+        const newQuestions181_305 = [
+            { id: 181, q: "1000 volta qədər gərginlik zamanı əsas mühafizə vasitələri hansılardır?", o: ["Dielektrik əlcəklər, dielektrik qaloşlar, təcrid edici kəlbətin", "Dielektrik qaloşlar, dielektrik xalça, daşınan torpaqlayıcı", "Gərginlik göstəricisi, izoleedici kəlbətin, dielektrik əlcəklər", "Əleyhqaz, qapkalıt patronları, 1-1 kostyumları."], a: "C" },
+            { id: 182, q: "1000 volta qədər gərginlik zamanı əlavə mühafizə vasitələri hansılardır?", o: ["Dielektrik qaloşlar, rezin xalçalar, izoleedici altlıqlar, daşınan torpaqlayıcı-qısapapayıcılar", "Dielektrik əlcəklər, dielektrik qaloşlar, təcrid edici kəlbətin", "Gərginlik göstəricisi, təcrid edici kəlbətin, dielektrik əlcəklər", "Əleyhqaz, qapkalıt patronları, 1-1 kostyumları."], a: "A" },
+            { id: 183, q: "Açıq tipli rübülniklərdən istifadə edərkən hansı mühafizə vasitələrindən istifadə etmək lazımdır?", o: ["Dielektrik əlcəklər", "İzoleedici dəstəyi olan alətlər", "Qaloşlar, dielektrik əlcəklər", "İzoleedici dəstəyi olan alətlər, Qaloşlar."], a: "A" },
+            { id: 184, q: "Bədbəxt hadisələr zamanı ilk yardım göstərməyi kim bilməli və bacarmalıdır?", o: ["BMD-hər bir işçisi", "HSM", "HSM və HSQY", "Hərəkət xidmətinin işçiləri."], a: "D" },
+            { id: 185, q: "Bir stansiyadan tunelə keçib, digər stansiyadan çıxan işçilərin qeydiyyatı necə aparılır?", o: ["Hər iki stansiyada tunelə keçid jurnalında (HQ-5) qeyd aparılır", "Bir stansiyada tunelə keçid jurnalında (HQ-5) qeyd aparılır", "Çıxdıqları stansiyada tunelə keçid jurnalında (HQ-5) qeyd aparılır", "Qeydiyyat aparılmır."], a: "A" },
+            { id: 186, q: "Bütün işçilərin gecə işindən sonra tuneldən çıxmalarına əminlik yoxdursa hansı tədbir görülməlidir?", o: ["İşin rəhbəri ilə birlikdə axtarış təşkil etmək", "Əhəmiyyət vermədən qatarların hərəkətini başlamaq", "Həmin sahədə gərginliyi çıxarmaq", "Adam tuneldən çıxana qədər gözləmək."], a: "A" },
+            { id: 187, q: "Daşınan torpaqlayıcı – qısapapayıcı hansı ardıcıllıqla açılır?", o: ["Əvvəlcə hərəkət relsinə bərkidilmiş çənbəri, sonra isə təmas relsinə bərkidilmiş çənbəri", "Əvvəlcə təmas relsinə bərkidilmiş çənbəri, sonra isə hərəkət relsinə bərkidilmiş çənbəri", "Əvvəlcə hərəkət relsinə bərkidilmiş çənbər, sonra şpala bərkidilmiş çənbəri", "Ardıcıllığa ehtiyac yoxdur."], a: "B" },
+            { id: 188, q: "Daşınan torpaqlayıcı – qısapapayıcı hansı ardıcıllıqla quraşdırılır?", o: ["Əvvəlcə çənbərlərdən birini hərəkət relsinə, digər ikinci çənbəri isə bayır tərəfdən təmas relsinə", "Ardıcıllığa ehtiyac yoxdur", "Əvvəlcə çənbərlərdən birini hərəkət relsinə bağlamaq, digər sıxıcı çənbəri isə şpala bağlamaq", "Əvvəlcə çənbərlərdən birini hərəkət relsinə, digər sıxıcı çənbəri isə hərəkət relsinə."], a: "A" },
+            { id: 189, q: "Daşınan torpaqlayıcı-qısapapayıcı hansı periodikliklə elektrik sınağından keçirilməlidir?", o: ["12 ayda 1 dəfə", "3 ayda 1 dəfə 1, HS-tərəfindən baxış keçirilir", "3 ayda 1 dəfə elektrik sınağından keçirilir", "Rübdə 1 dəfə."], a: "B" },
+            { id: 190, q: "Donmuş su, kanalizasiya və digər boru kamərlərini necə qızdırmaq lazımdır?", o: ["Bu məqsədlə buxardan isti qumdan, sudan, yaxud lentvari elektrik qızdırıcılarından", "Açıq alovla", "Qaz lampası ilə", "Qaynar yağ tökməklə."], a: "A" },
+            { id: 191, q: "Dielektrik qaloşlardan hansı hallarda istifadə olunur?", o: ["Elektrik döşəməyən maşınlardan işləyərkən", "Açiq tipli rubilnikdən istifadə edərkən", "Gərginlik yoxlayan zaman", "Qaloşlardan istifadə olunmur."], a: "A" },
+            { id: 192, q: "Dielektrik qaloşlar hansı periodikliklə elektrik sınağına keçirilməlidir!", o: ["12 ayda 1 dəfə", "24 ayda 1 dəfə", "6 ayda 1 dəfə", "3 ayda 1 dəfə."], a: "A" },
+            { id: 193, q: "Dielektrik əlcəklərdən hansı hallarda istifadə olunur?", o: ["Gərginlik göstəricisindən istifadə edərkən; qısa qapayıcıları qoşub-açarkən; daşınan torpaqlayıcı-qısapapayıcıları qoşub açarkən; döşəməyən maşınlarda işləyərkən və açıq tipli rubilniklərdən istifadə edərkən.", "Yalnız quru havalarda", "Yalnız depo yollarında", "Yalnız ölçmə zamanı."], a: "A" },
+            { id: 194, q: "Dielektrik əlcəklər hansı periodikliklə elektrik sınağından keçirilməlidir!", o: ["6 ayda 1 dəfə", "12 ayda 1 dəfə", "3 ayda 1 dəfə", "24 ayda 1 dəfə."], a: "A" },
+            { id: 195, q: "Distansiya, xidmət və BMP-nin rəhbərlərinin tunelə keçməsi üçün stansiyada hansı işarə ləvazimatları lazımdır?", o: ["İki işarə fənəri, dörd işarə bileti", "Dörd işarə fənəri, dörd işarə bileti", "Bir işarə fənəri, dörd qırmızı bayraq", "İki əl işarə diski, dörd qırmızı bayraq."], a: "B" },
+            { id: 196, q: "Döşəməyən maşınla işləyərkən TMM-hansı fərdi mühafizə vasitələrindən istifadə etməlidir.", o: ["Dielektrik əlcəklər, dielektrik qaloşlar", "Dielektrik əlcəklər", "Dielektrik qaloşlar", "İstifadə edilmir."], a: "A" },
+            { id: 197, q: "Elektrik qatarlarının hərəkəti zamanı eyni vaxta tunelə neçə işçi buraxmaq olar?", o: ["2 nəfərdən 5 nəfərə qədər qatarlar arası intervalla", "2 nəfərdən 5 nəfərə qədər hər saatda bir qrup", "5 nəfərdən 3 nəfərə qədər", "Olmaz."], a: "A" },
+            { id: 198, q: "Elektrik qatarlarının hərəkəti zamanı tunelə adam buraxarkən tunelin işçi və qəza işıqlarını kim yandırmalıdır?", o: ["HSM", "HSMM", "HSQY", "HS və HSM."], a: "A" },
+            { id: 199, q: "Elektrik qatarlarının hərəkəti zamanı işçiləri tunelə buraxarkən müvafiq qeydlər apardıqdan sonra HSM naryadı kim verir?", o: ["Qrupun başçısına", "Distansiyaya", "Özündə saxlanır", "Naryad olmur."], a: "C" },
+            { id: 200, q: "Elektrik qatarlarının hərəkəti zamanı tuneldəki hansı obyektlərdən işçiləri stansiyaya elektrik qatarı ilə çıxarırlar?", o: ["Platformanın qurtaracağındakı qapıdan 60 m qədər məsafədə", "Platformanın qurtaracağındakı qapıdan 60 m artıq olan məsafədə", "60 m artıq", "60 m çox."], a: "A" },
+            { id: 201, q: "Elektrik qatarlarının hərəkəti zamanı işçilərin tunelə hansı sahədə düşürəcəyi barədə maşinisti kim məlumatlandırır?", o: ["Qrupun başçısı", "QD və HSM", "HSM və HSMM", "Müşahidəçi."], a: "B" },
+            { id: 202, q: "Elektrik qatarlarının hərəkəti zamanı tuneldəki hansı obyektlərdən işçilər stansiyaya piyada çıxırlar?", o: ["Platformanın qurtaracağındakı qapıdan 60 m qədər məsafədə", "Platformanın qurtaracağındakı qapıdan 60 m çox məsafədə", "60 m. çox", "60 m. az."], a: "C" },
+            { id: 203, q: "Elektrik qatarlarının hərəkəti zamanı nasazlığın aradan qaldırılması üçün işçilər qatara tunelə gedərkən düşmə yerinə maşinistə kim göstərilməlidir?", o: ["HSM və HSQY", "Maşinist və HSM", "Qrupun rəhbəri", "Elektrik çilingəri."], a: "C" },
+            { id: 204, q: "Elektrik qatarlarının hərəkəti zamanı işçiləri tunelə buraxarkən tunelin qapılarının artması və ya onların qatara gətirilməsini kim təşkil etməlidir?", o: ["HSM və HSQY", "HSM və HSMM", "HSM", "Heç kim."], a: "C" },
+            { id: 205, q: "Elektrik qatarlarının hərəkəti zamanı tunelə 2 və ya daha artıq adamlar qrupunu hansı intervalla buraxmaq olar?", o: ["Qruplar arasında olan interval qatarlar arasında olan intervaldan az olmamalıdır", "Hamısını eyni vaxtda buraxmaq olar", "Buraxmaq olmaz", "2 nəfərdən 5 nəfərə qədər qruplara bölüb, hər saatda bir qrup."], a: "A" },
+            { id: 206, q: "Elektrik qatarlarının hərəkəti zamanı naryad üzrə 6 nəfərdən ibarət işçilər qrupu tunelə neçə buraxılır?", o: ["Hamını eyni vaxtda buraxmaq olar", "Buraxmaq olmaz", "2 qrup halında buraxmaq olar", "Hər saat bir qrup buraxmaq olar."], a: "C" },
+            { id: 207, q: "Elektrik qatarlarının hərəkəti zamanı işçilər tuneldə neçə hərəkət etməlidirlər?", o: ["Şpalın üstü ilə", "Hərəkət istiqamətində", "Təmas relsinin əks tərəfi ilə", "Təmas relsinin o biri tərəfi ilə."], a: "B" },
+            { id: 208, q: "Eskalatorun aşağı darağında işləyərkən HSM-ə nə qadağandır?", o: ["Eskalatorun sürahisinə söykənmək, palustradanın üstündə oturmaq hərəkət istiqamətinə qarşı eskalatorun pilləsinə daxil olmaq, hərəkətdə olan eskalatorun darağındakı zibili yığışdırmaq.", "Sürətini azaltmaq", "Çıxışını bağlamaq", "Naryad yazmaq."], a: "A" },
+            { id: 209, q: "Etibarlı müddəti ötmüş naryad harada saxlanmalıdır?", o: ["HSM", "HSMM", "HS", "HSQY."], a: "B" },
+            { id: 210, q: "Etibarlı müddəti ötmüş naryad nə qədər saxlanmalıdır?", o: ["1 ay", "2 ay", "1 həftə", "1 gün."], a: "A" },
+            { id: 211, q: "Etibarlıq müddəti və saxlamaq müddəti ötmüş naryadı kim ləğv etməlidir?", o: ["Distansiya rəisi", "HS", "HSM", "HSMM."], a: "B" },
+            { id: 212, q: "Əgər gərginlik göstəricisinin nasaz olduğu aşkar olunursa stansiyada başqası olmazsa, daşınan torpaqlayıcı – qısapapayıcı qoşmaq olarmı?", o: ["Olan. Enerji dispetçerinin əmri təsdiq olunduqda", "Olar. QD icazəsi ilə qonşu stansiyalarda qoşulduqda", "Olmaz", "Olmaz. Bu insan həyatı üçün təhlükəlidir."], a: "C" },
+            { id: 213, q: "Əgər ikinci xəbərdarlıq işarəsi verilənə qədər işçilər tuneldən çıxa bilməyiblərsə nə etməlidirlər?", o: ["MP üzrə növbətçiyə məlumat verməli", "QD məlumat verməli", "Distansiya rəisinə məlumat verməli", "Qrupun başçısına məlumat verməli."], a: "B" },
+            { id: 214, q: "Əməyin mühafizəsi üzrə hansı təlimatlandırma növləri mövcuddur?", o: ["Giriş, İlkin, Təkrar, Növbədən kənar, Təcrübə (təxminləşmə)", "Yalnız giriş və təkrar", "Yalnız illik", "Yalnız naryad təlimatı."], a: "A" },
+            { id: 215, q: "Fövqəladə hallarda tunelə buraxılan işçilərin tunelə keçid kitabında qeydiyyatı hansı qaydada aparılır?", o: ["Vəsiqəni sonradan qeydiyyatdan keçirmək üçün qatar dispetçerindən icazə alır", "İşçiləri tunelə buraxmaq üçün vəsiqəni özündə saxlayır sonradan qeydiyyatdan keçirmək üçün.", "Sahələrdən çıxdıqdan sonra HSM otağın gəlir qeydiyyatdan keçir.", "MP – işçisi və qrupun rəhbəri, HQ-5 jurnalda qeydiyyatdan keçirdi."], a: "B" },
+            { id: 216, q: "Fərdi mühafizə vasitələri harada saxlanılır?", o: ["HSMM otağında", "HSM otağında", "HSQY otağında", "HS otağında."], a: "B" },
+            { id: 217, q: "Gecə işindən sonra işçilərin hamısının tuneldən çıxmasını kim, nə vaxt və necə yoxlamalıdır?", o: ["İkinci xəbərdarlıq işarəsindən sonra stansiya üzrə növbətçi HQ-5 kitab üzrə yoxlamalı və QD məlumat verməli", "Birinci xəbərdarlıq işarəsi veriləndən sonra stansiya üzrə növbətçi HQ-5 kitab üzrə yoxlamalı və QD məlumat verməli", "Yoxlamağa ehtiyac yoxdur. Tuneldən çıxma qaydalarını hər bir işçi bilməlidir", "Birinci xəbərdarlıq işarəsi veriləndən sonra stansiya üzrə növbətçi HQ-5 kitab üzrə yoxlamalı və QD məlumat verməli."], a: "A" },
+            { id: 218, q: "Gecə işindən sonra işçilərin tuneldən vaxtında çıxmasına kim cavabdehdir?", o: ["İşin rəhbəri", "HSMM", "HSM", "İşin məchul növbətçisi."], a: "A" },
+            { id: 219, q: "Gecə vaxtı təmas relsində gərginlik olmayan zaman kimləri tunelə buraxmaq olar?", o: ["Naryad", "Gərginlik ştampı, buraxılış vəsiqəsi və naryad", "«T» və «G» (gərginlik) ştampı olan. HQ-5 kitabında qeydiyyatda keçən işçi", "«T» ştampı olan metropoliten vəsiqəsi."], a: "C" },
+            { id: 220, q: "Gecə işindən sonra işçilər tuneli nə zaman tərk etməlidirlər?", o: ["Birinci xəbərdarlıq işarəsindən sonra", "İkinci xəbərdarlıq işarəsinə qədər", "Vaxt işarəsindən sonra", "İkinci xəbərdarlıq işarəsindən sonra."], a: "B" },
+            { id: 221, q: "Gecə işindən sonra tuneldə işçilər qalıbsa zəruri hallarda axtarışa kimlər cəlb oluna bilər?", o: ["HSM və polis şöbəsinin əməkdaşları", "Yol ustası, tunel ustası və HSMM", "QD – göstərişi ilə HSM, Mühafizə şöbəsinin işçiləri", "QD – göstərişinə əsasən HSM, təsərrüfat bölmələrinin rəhbərləri və başqa xidmətin və MP mühafizəsi üzrə DİN işçiləri."], a: "D" },
+            { id: 222, q: "Gecə işindən sonra tuneldə işçilər qalıbsa tunelin işıqlanması necə həyata keçirilir?", o: ["QD göstərişinə əsasən qəza işıqları yanlı saxlanılır", "QD göstərişinə əsasən işçi işıqları yanlı saxlanılır", "QD göstərişinə əsasən HSM iş və qəza işıqlarını yanlı saxlayır", "QD göstərişinə əsasən HSM qəza işıqlarını yanlı saxlayır."], a: "C" },
+            { id: 223, q: "Gərginlik göstəricisindən istifadə etməzdən əvvəl nə etmək lazımdır?", o: ["Sazlığın təkrarən yoxlamaq lazımdır", "Qatar dispetçerinə məlumat vermək lazımdır", "Tunelin iş və qəza işıqlarını yandırmaq lazımdır", "Tunelin qapılarını açmaq lazımdır."], a: "A" },
+            { id: 224, q: "Gecə işindən sonra işçinin tuneldən çıxmaması barədə HSM-kimə məlumat verməlidir?", o: ["Məsul növbətçiyə", "İşin rəhbərinə", "QD-na məlumat verməli", "HS- məlumat verməli."], a: "C" },
+            { id: 225, q: "Gecə işindən sonra işçinin tuneldən çıxmaması barədə qatar dispetçeri kimi xəbərdar etməlidir?", o: ["Hərəkət xidmətinin rəisini", "İşlədiyi bölmənin məsul növbətçisini", "HS- məlumat verməli", "MP-nin məsul növbətçisi."], a: "B" },
+            { id: 226, q: "Gecə işindən sonra işçinin tuneldən çıxmaması barədə elektrik qatarının maşinistinə necə xəbərdar olunur?", o: ["Tunel rabitə vasitəsilə", "Qatar radio rabitəsi ilə", "Hər iki yolla qatarlara yazılı xəbərdarlıq verilir", "HSMM və HSM tərəfindən."], a: "C" },
+            { id: 227, q: "Gərginlik göstəricisindən hansı halda istifadə olunur?", o: ["Təmas relsindən gərginliyin olub-olmamasını yoxlamaq", "Qısa qapayıcıları qoşan zaman", "QD-dispetçerdən əmr aldıqdan sonra", "Qatarların hərəkətində nasazlıq baş versə."], a: "A" },
+            { id: 228, q: "Gərginlik göstəricisindən istifadə etməzdən əvvəl nə etmək lazımdır?", o: ["QD-əmrini gözləmək lazımdır", "Tunelin iş və qəza işıqlarını yandırmaq lazımdır", "Sazlığın təkrarən yoxlamaq lazımdır", "Tunelin qapılarını açmaq lazımdır."], a: "C" },
+            { id: 229, q: "Gərginlik göstəricisinin nasaz olması barədə HSM-kimə məlumat verməlidir?", o: ["HS", "Enerji dispetçerinə", "QD-na", "HSMM."], a: "C" },
+            { id: 230, q: "Gərginlik göstəricisi hansı periodikliklə elektrik sınağından keçirilməlidir?", o: ["24 ayda 1 dəfə", "12 ayda 1 dəfə", "6 ayda 1 dəfə", "3 ayda 1 dəfə."], a: "B" },
+            { id: 231, q: "Gərginlik göstəricisini saz vəziyyətdə olması necə müəyyən edilir?", o: ["Gərginliyin olub-olmamasını yoxlayan zaman qırmızı işığı yanır", "HSM-in otağında işıqlanma şəbəkəsinə rezetkasına taxmaq", "Vizual baxış keçirərək", "Müəyyən etmək olmaz, həmişə saz vəziyyətdədir."], a: "B" },
+            { id: 232, q: "Gərginlik göstəricisi vasitəsilə təmas relsində gərginlik olub-olmamasını yoxlayarkən hansı mühafizə vasitələrinin geymək lazımdır?", o: ["Qaloşlar", "Dielektrik əlcəklər", "Dielektrik əlcəklər və dielektrik qaloşlar", "İşarə jileti."], a: "B" },
+            { id: 233, q: "Hansı hallarda elektrik qatarlarının hərəkəti zamanı metropoliten işçiləri tunelə və yerüstü sahələrə vəsiqə ilə İəryatsız daxil olurlar?", o: ["Hərəkət ölçülərindən asılı olmayaraq gərginlik olan vaxt tunelə kənar şəxslərin keçməsi; Qatarların hərəkəti üçün təhlükə yaradan kənar əşyaların yol üzərinə düşməsi.", "Alışma, tüstüləmə və tuneli su basma, yolun hərəkət qatarlarının, qurğuların İMB, rabitə enerji təchizat, təhlükəsizlik və müntəzəm hərəkəti üçün qorxu yarada biləcək digər qurğu və stansiya nəzarətdə tutulmayan hallarda", "QD göstərişi ilə.", "İstənilən vaxt."], a: "A" },
+            { id: 234, q: "Hansı hallarda təmas relsində gərginlik cerayan olan zaman elektrik qatarının maşinistinə və təlimatçı maşinistə tunelə tək düşməyə icazə verilir?", o: ["Qatarın uzun müddətli gecə dayanmasından sonra qəbul etmək və ya qatarı uzun müddətli gecə dayanmasına qoyduqdan sonra.", "Yalnız gündüz vaxtı", "Yalnız depo yollarında", "Qadağandır."], a: "A" },
+            { id: 235, q: "Hansı hərəkət ölçülərində elektrik qatarlarının hərəkəti zamanı naryad üzrə işçiləri tunelə buraxmaq olar?", o: ["30 cüt və bundan az olan vaxt, gərginlik ştampı olan buraxılış vəsiqə və naryad", "İstənilən hərəkət ölçülərində", "Buraxılış vəsiqəsi və naryad", "Təmas relsində gərginlik olan vaxtı buraxmaq olar ancak QD-icazəsilə."], a: "A" },
+            { id: 236, q: "Hansı sənəd olmadıqda elektrik mexaniklərinə işə başlamaq qadağandır?", o: ["Vəsiqəsi olmadan", "Elektrik təhlükəsizliyi üzrə ixtisas qrupu verilməsi haqqda vəsiqə", "Fərdi mühafizə vasitələri olmadan", "Naryadı və gərginlik ştampı olan vəsiqəsi."], a: "D" },
+            { id: 237, q: "Hərəkət xidmətinin hər hansı işçisi tərəfindən Səciyyavi təlimatın tələblərinin pozulduğunu aşkar etsəniz nə etməlisiniz?", o: ["Xidmət rəisinə məlumat vermək", "Pozuntunun aradan qaldırılması üçün tədbir görməli", "İntizam tənbehi vermək", "İşdən azad olunmalı."], a: "B" },
+            { id: 238, q: "Hərəkət ölçüləri 30 cüt qatar/saat və daha az olan zaman işçiləri tunelə keçməsinə hansı sənədlər hüquq verir?", o: ["Gərginlik ştampı buraxılış vəsiqəsi və naryad", "Naryad", "“T” ştampı olan BMP-vəsiqəsi", "Gərginlik ştampı vurulmuş buraxılış vəsiqəsi."], a: "A" },
+            { id: 239, q: "Hərəkət xidmətinin işçilərinə hansı müddətdən bir yanğın əleyhinə dövri təlimatlandırma keçirilməlidir?", o: ["6 ayda 1 dəfə", "İldə 1 dəfə", "İldə iki dəfə", "Dövri olaraq."], a: "A" },
+            { id: 240, q: "Xidməti və xidməti-texniki otaqların qapılarının üstündə nələr qeyd olunmalıdır?", o: ["Nömrəsi, hansı xidmətə aiddir", "Yanğın kataqoriyası", "A-kataqoriyası", "Nömrəsi və sinfi."], a: "B" },
+            { id: 241, q: "İşçilərin elektrik qatarlarının hərəkəti zamanı tunelə getmələrinin səbəbinin QD-kim məlumat verir?", o: ["HSM", "HSMM", "HSQY", "HSMM və HSM."], a: "A" },
+            { id: 242, q: "İşçilərin tunelə bir stansiyadan girib digərlərindən çıxırlarsa onların tuneldən çıxdıqlarını QD-na kim məlumat verməlidir?", o: ["Hər iki stansiyada", "Tunelə keçdikləri stansiyada", "Tuneldən çıxdıqları stansiyada", "Qeydiyyatdan keçmirlər."], a: "B" },
+            { id: 243, q: "İşçiyə rəhbərlik müvəqqəti olaraq işçinin vəzifələri dairəsindən kənar iş tapşıra bilərmi?", o: ["İş tapşırıla bilməz.", "İşçi tapşırılan işə müvafiq təlimatlandırılmalıdır", "Hərəkət xidmətinin göstərişi ilə", "Bəli, tapşırıla bilər."], a: "B" },
+            { id: 244, q: "İzoleedici kəlbətinlər hansı periodiklikdə elektrik sınağından keçirilməlidir?", o: ["12 ayda 1 dəfə", "24 ayda 1 dəfə", "6 ayda 1 dəfə", "3 ayda 1 dəfə."], a: "B" },
+            { id: 245, q: "İzoleedici kəlbətinlər hansı halda istifadə olunur?", o: ["Yoldan hər hansı bir əşyanı qaldırmaq üçün", "Təmas relsində gərginlik olan zaman tunelə düşmüş əşyaları qaldırmaq üçün", "Təmas relsində gərginlik olan zaman baş stansiya yollarından əşyaları qaldırmaq üçün.", "Təmas relsində gərginlik olmayan zaman baş stansiya yolundan əşyaları qaldırmaq üçün."], a: "B" },
+            { id: 246, q: "Kənar təşkilatların qəza-xilasetmə xidmətlərinin əməkdaşlarını tuneldə kim müşayiət edə bilər?", o: ["Hər bir BMP işçisi Gərginlik ştampı olan", "Gərginlik ştampı olan MP-nin müvafiq xidmətinin işçisi tərəfindən", "HSM", "Stansiya rəisi."], a: "B" },
+            { id: 247, q: "Kənar təşkilatların qəza-xilasetmə xidmətlərinin əməkdaşlarını tunelə keçid kitabında hansı qaydada qeyd olunur?", o: ["Sahələrdən çıxdıqdan sonra, kənar təşkilatın işinə nəzarət edən MP – işçisinin və qrupun rəhbəri HQ-5 jurnalında qeyd etdirmək üçün HSM – otağına gəlməlidir.", "İşçiləri tunelə buraxmaq üçün vəsiqəni özündə saxlayan sonradan qeydiyyatdan keçmək üçün.", "Vəsiqəni sonradan qeydiyyatdan keçirmək üçün qatar dispetçerindən icazə alır.", "Qeydiyyat aparmağa ehtiyac yoxdur."], a: "A" },
+            { id: 248, q: "Kənar təşkilatların qəza-xilasetmə xidmətlərinin əməkdaşlarının tuneldə keçid qaydalarına riayət etmələrinə kim nəzarət edir?", o: ["Gərginlik ştampı olan MP- müvafiq xidmətin işçisi", "HSM", "HSM və HS", "Tuneldə təhlükəsizlik texnikası qaydalarını bilən metropoliten işçisi."], a: "A" },
+            { id: 249, q: "Kənar təşkilatların qəza-xilasetmə xidmətlərinin əməkdaşlarının tuneldə əməyin mühafizəsi üzrə təlimatların tələblərinə riayət etmələrinə kim nəzarət edir?", o: ["Tuneldə təhlükəsizlik texnikası qaydalarını bilən metropoliten işçisi.", "HSM və HSMM", "Gərginlik ştampı olan MP müvafiq xidmətinin işçisi", "HS və HSQY."], a: "C" },
+            { id: 250, q: "Kənar təşkilatların qəza-xilasetmə xidmətlərinin əməkdaşlarının tunelə buraxılması üçün sifarişi kim verə bilər?", o: ["Distansiya rəisinin müavini və ondan yüksək vəzifəli şəxslər, texniki yardım böyük elektromexaniki və ya böyük ustası və uyğun xidmət baş mühəndisi", "Hərəkət xidmətinin rəisi, baş mühəndisi və məsul növbətçisi", "Stansiya rəisi və ya onun müavini", "HSM və HSMM."], a: "B" },
+            { id: 251, q: "Qatarların hərəkəti ilə əlaqədar olan işə qəbul olunan şəxslərə əməyin mühafizəsi və təhlükəsizlik texnikası üzrə «Giriş» təlimatı kim keçir?", o: ["Hərəkət xidmətinin mühəndisi", "Hərəkət xidmətinin texniki istehsalat şöbəsinin mühəndisi", "HS", "Hərəkət distansiyası."], a: "B" },
+            { id: 252, q: "Qatarların hərəkəti ilə əlaqədar olan işə qəbul olunan şəxslərə əməyin mühafizəsi və təhlükəsizlik texnikası üzrə «İlkin» təlimatı kim keçir?", o: ["HSM", "HSMM", "HS", "Hərəkət xidmətinin mühəndisi."], a: "C" },
+            { id: 253, q: "Qatarların hərəkəti zamanı həyə görə iş görən adamların sayı ikidən az olmamalıdır?", o: ["İşə kömək məqsədi ilə", "Fasiləsiz qatarların hərəkətini müşahidə etmək üçün", "Təlimatla texniki baxış keçirdikləri üçün", "Sayın heç bir fərqi yoxdur."], a: "C" },
+            { id: 254, q: "Qatarların hərəkəti zamanı tikililərin yaxınlaşma əndazəsi sıx olan yerlərdə kimlər dayana bilər?", o: ["Xidmət rəisi", "Tunel ustası", "Heç kim", "Hər bir metropoliten işçisi."], a: "C" },
+            { id: 255, q: "Qısapapayıcıların və daşınan torpaqlayıcı-qısapapayıcıların qoşulması nə zaman yerinə yetirilməlidir?", o: ["Enerji dispetçerinin əmri ilə", "Qatar dispetçerinin təmas relsindən gərginlik çıxarılması əmri aldıqdan sonra", "HSM və HS göstəricisinə əsasən", "Enerji dispetçerinin əmri ilə təmas relsindən gərginlik çıxarılmasından sonra."], a: "A" },
+            { id: 256, q: "Qısapapayıcıların və daşınan torpaqlayıcı-qısapapayıcıların qoşulmasını kim yerinə yetirməlidir?", o: ["HSM və HSMM", "HSM və HSQY", "HSM", "HSM və yol ustası."], a: "B" },
+            { id: 257, q: "Məsafədən idarə olunan qısapapayıcılarla təchiz olunmuş xətlərdə qısapapayıcıların qoşulmasını kim yerinə yetirir?", o: ["HSM", "Enerji dispetçeri", "ETX elektrik mexaniki", "HSM və HSMM."], a: "C" },
+            { id: 258, q: "Məsafədən idarə olunan qısapapayıcılarla təchiz olunmuş xətlərdə daşınan torpaqlayıcı-qısapapayıcıların quraşdırılması və açılması nə əsasla yerinə yetirilir?", o: ["QD dispetçerinin göstərişi ilə HSM", "Enerji dispetçerinin göstərişi ilə HSM", "HSMM – göstərişi ilə HSM", "HSM göstərişi ilə HSQY."], a: "B" },
+            { id: 259, q: "Metropoliten ərazisində işçi mühafizə kəmərindən istifadə etməlidirmi?", o: ["Bəli, 1,3 m artıq hündürlükdə", "Bəli, 1,2 m artıq hündürlükdə", "Mühafizə kəmərinə ehtiyac yoxdur", "Olmaz 1,3 m artıq deyilsə."], a: "A" },
+            { id: 260, q: "Metropolitenin yeraltı tikililərində yanğın baş verərsə, metropoliten işçisi kimə məlumat verməlidir?", o: ["Hərəkət xidmətinə", "Qatar dispetçerinə, Hərəkət distansiyasına.", "Qatar dispetçerinə, Mühafizə şöbəsinə", "Qatar dispetçerinə və HSMM."], a: "C" },
+            { id: 261, q: "Meydançada adam olan güllə tipli ayaqaltların yerini dəyişmək olarmı?", o: ["Olar. İşin rəhbərindən icazə almaq", "Olmaz", "Qatarların hərəkəti kəsildikdən sonra", "HSM-nin icazəsi ilə olar."], a: "B" },
+            { id: 262, q: "Müəsnasna hallarda təmas relsində gərginlik olan zaman tunelə hansı işçilər tək düşə bilər?", o: ["Maşinist, təlimatçı maşinist, stansiya üzrə növbətçi İMB mexaniki və yol ustası", "Maşinist, qatar dispetçeri, İMB mexaniki yol ustası", "Stansiya rəisi, HSMM, yol fəhləsi, tunel ustası", "Metropolitenin hər bir işçisi."], a: "A" },
+            { id: 263, q: "Müstəsna hallarda təmas relsində gərginlik olan zaman dayanmağı tələb edən işarəni quraşdırmaq üçün tunelə kim tək düşə bilər?", o: ["HS", "HSQY", "HSM", "HSM və HSQY."], a: "C" },
+            { id: 264, q: "Müstəsna hallarda təmas relsində gərginlik olan zaman yolayrıcı qurğunun əl ilə çevirmək üçün tunelə kim tək düşə bilər?", o: ["HSM, HSMM – operatoru, İMB elektrik mexaniki, yol ustası", "HSM, HSQY, HSMM – operatoru, yol ustası", "HSM, HSQY, yol ustası, İMB, elektrik mexaniki", "HS, yol ustası, HSMM – operatoru."], a: "A" },
+            { id: 265, q: "Müstəsna hallarda təmas relsində gərginlik olan zaman yolayrıcı qurğunun əl ilə çevirmək üçün tunelə tək nə zaman düşmək olar?", o: ["Marşrut silindikdən sonra", "Həmin yoldəyişdirici qurğunu çəpərləyən svetofor bağlandıqdan sonra.", "Yolayrıcı qurğunu mərkəzləşmədən ayırmaq", "Yolayrıcı qurğunun üzərində qatarın olmamasına."], a: "B" },
+            { id: 266, q: "Naryad qatarların hansı hərəkət ölçülərində qüvvədə olur?", o: ["30 cüt və bundan az olan vaxt,", "İstənilən hərəkət ölçülərində", "Təmas relsindən gərginlik çıxarıldıqdan sonra", "QD- icazə aldıqdan və 30 cüt / saat olduqda."], a: "A" },
+            { id: 267, q: "Naryadı kim imzalamalıdır?", o: ["Hərəkət xidməti və Metropoliten", "Metropoliten, xidmət və distansiya rəhbərləri", "Distansiya və stansiya rəisləri", "Naryadı verən uyğun xidmət."], a: "B" },
+            { id: 268, q: "Naryadın etibarlıq müddəti nə qədərdir?", o: ["1 gün", "7 gün", "1 ay", "14 gün."], a: "B" },
+            { id: 269, q: "Naryad neçə nüsxə tərtib olunur?", o: ["1", "2", "4", "3"], a: "A" },
+            { id: 270, q: "Nəqliyyat nazirliyinin və şəhər təşkilatlarının qəza-xilasetmə xidmətlərinin işçilərini elektrik qatarların hərəkəti və təmas relsində cərəyan olan vaxtı tunelə və ya yerüstü sahələrə buraxmaq olarmı?", o: ["Olmaz. Təmas relsindən gərginlik olmayan zaman", "Buraxılış sənədi olmadan qatar dispetçerinin göstərişi ilə HSM tərəfindən olar.", "Qatar dispetçerinin göstərişi ilə HSM tərəfindən", "Olmaz. Buraxılış sənədi olmalıdır."], a: "A" },
+            { id: 271, q: "Nəqliyyat nazirliyinin və şəhər təşkilatlarının qəza və xilasetmə xidmətlərinin işçilərini elektrik qatarların hərəkətinə və təmas relsində cərəyan olan vaxtı tunelə və ya yerüstü sahələrə kim buraxmalıdır?", o: ["Qatar dispetçerinin göstərişi ilə HSM", "Məsul növbətçinin göstərişi ilə HSM", "Müşahidəçi", "Qatar dispetçerinin göstərişi ilə . işin rəhbəri."], a: "A" },
+            { id: 272, q: "Nəqliyyat nazirliyinin və şəhər təşkilatlarının qəza və xilasetmə xidmətlərinin işçilərini tunelə və ya yerüstü sahələrə buraxılış sənədi olmadan buraxmaq olarmı?", o: ["Olar. HSM – tərəfindən", "Olmaz", "Olar. Gərginlik çıxandan sonra", "Naryad əsasında olar."], a: "A" },
+            { id: 273, q: "Nəqliyyat nazirliyinin və şəhər təşkilatlarının qəza və xilasetmə xidmətlərinin işçiləri elektrik qatarların hərəkəti və təmas relsində cərəyan olan vaxtı tunelə və ya yerüstü sahələrə nə əsasla buraxılırlar?", o: ["BMP – rəisinin əmri ilə", "Qatar dispetçerinin göstərişi əsasında", "Naryad və buraxılış sənədi", "Vəsiqəsində gərginlik ştampı olan işçinin müşayiəti altında."], a: "B" },
+            { id: 274, q: "Növbə dəyişən anda tuneldə işçilər olarsa HSM-lə nə etməlidirlər?", o: ["İşçilərin tuneldən çıxmalarını, növbə dəyişəndən sonra yenidən tunelə keçmələrini təmin etməlidirlər", "Növbə dəyişən vaxta 15 dəqiqə qalmışdan, yeni növbənin işlədiyi ilk 15 dəqiqə ərzində tunelə adam buraxmaq olmaz", "Növbəni təhvil verən stansiya növbətçisi qəbul edən növbətçini HQ-5 formalı kitabdakı yazıya əsasən məlumatlandırmalıdır", "Növbəni qəbul etmiş HSM qatar dispetçerindən icazə alıb qəza-məlumatlandırma işarəsi verməli, tuneldə adam olub-olmamasını təyin etməlidir."], a: "C" },
+            { id: 275, q: "Növbənin qəbulu zamanı mühafizə vasitələrinin mövcudluğunu və onların salığur yoxlamaq kimin vəzifəsidir?", o: ["HSM", "HSM və HSQY", "HSMM və HSM", "HS və HSQY."], a: "A" },
+            { id: 276, q: "Platformadan yola keçən adama nə qadağandır?", o: ["Platformadan yola tullanmaq", "Sərnişin platformasında işləyərkən hüdud xəttini keçmək", "Əynindəki paltar öz hərəkətlərinə mane olmamalıdır", "Ayaqqabısı rahat və enli dabanlı olmalıdır."], a: "A" },
+            { id: 277, q: "«Səciyyavi təlimat»ın tələblərinin pozulması nə deməkdir?", o: ["İntizam tənbehi material məsuliyyəti və ya ictimai təsir tədbirləri", "Əməyin mühafizəsi üzrə təlimatların pozulması", "Təhlükəsizlik texnikası qaydalarının pozulması", "Əmək məsələsinin pozulması."], a: "A" },
+            { id: 278, q: "«Səciyyavi təlimat»ın tələblərinin yerinə yetirilməsi kimin xidməti vəzifəsidir?", o: ["Hər bir BMP-nin işçiləri", "Hərəkət xidmətinin işçiləri", "Stansiya işçilərinin", "Növbədə olan xidməti işçilərin"], a: "B" },
+            { id: 279, q: "«Sərnişinlərin vaqonlardan düşürülməsi» zamanı hansı halda əl işarəsi vermək qadağandır?", o: ["Qapıların bağlanması", "Sərnişinləri düşürən işçi vaqondan çıxmamış", "Svetofor icarəverici vəziyyətə keçməmiş", "Sərnişindən vaqonlara minməmiş"], a: "B" },
+            { id: 280, q: "Sərnişin platformasında işləyərkən nə qadağandır?", o: ["Baş stansiya yoluna tullanmaq", "Sərnişin platformasında hərəkət edən zaman hüdud xəttini keçmək", "Hüdud xəttini keçmək, vaqonun qapıları ilə, vaqonlararası birləşmə ilə üzbaüz dayanmaq, otaq zalı platforma ilə birləşdirən keçidlərdə dayanmaq qadağandır", "Sərnişin platformasında zibilin yığışdırılmasına sərnişin axının gur olmayan vaxtı icazə verilir."], a: "C" },
+            { id: 281, q: "Sərnişin platforması hüdudlarında yola düşmüş əşyanı hansı alətlə götürmək lazımdır?", o: ["Kəlbətinlə və hər hansı bir əşya ilə", "Qatar olmayan müddətdə izoleedici kəlbətinlə", "Dielektrik əlcəklər geyinib götürmək olar", "Gərginlik çıxdıqdan sonra."], a: "B" },
+            { id: 282, q: "Sərnişin platformasının yığışdırarkən təhlükəsizlik texnikası məqsədlə xadimə eynino nə geyməlidir?", o: ["Xalat", "İşarə jileti", "Seym forması", "Geyim forması və fərqlənmə nişanı olan xalat"], a: "C" },
+            { id: 283, q: "Stansiya çıxış üçün bağlandıqdan sonra həmin stansiyada olan şəxslərin vəsiqələrini və ya buraxılış vəsiqəsini kim yoxlamalıdır?", o: ["HSM", "HSQY və HSM", "Metropoliteni mühafizə edən polis nəfəri", "Yoxlamağa ehtiyac yoxdur."], a: "B" },
+            { id: 284, q: "Stansiya çıxış üçün bağlandıqdan sonra vəsiqələri və ya buraxılış və rəqəmləri olmayan şəxslərə qarşı hansı tədbirlər görülür?", o: ["Polis şöbəsinə təhvil verilirlər", "Stansiya üzrə növbətçi", "Qatarların qəbulu və yola salınması üzrə növbətçi", "Stansiyadan çıxarırlar."], a: "B" },
+            { id: 285, q: "Stansiya üzrə növbətçi gərginlik göstəricisi vasitəsilə təmas relsində cərəyanın olub-olmamasını nə zaman yoxlamalıdır?", o: ["Enerji dispetçerindən əmr aldıqdan sonra", "Qatar dispetçerinin əmri təsdiq olunduqdan sonra", "Qatar dispetçerinin əmri alındıqdan sonra", "HSMM-nin HQ-58 jurnalında təsdiq etdikdən sonra."], a: "B" },
+            { id: 286, q: "Taxtabənd nərdivan güllə və digər ayaqağatların üstündə işlər yerinə yetirən manqanın tərkibi neçə nəfərdən ibarət olmalıdır?", o: ["1 nəfərdən çox olmalıdır", "2 nəfərdən az olmayan", "4 nəfərdən ibarət", "3 nəfərdən az olmalıdır."], a: "B" },
+            { id: 287, q: "Texnoloji proses üzrə işlərin görüləcəyi obyektlərin siyahısını kim tərtib edir?", o: ["Xidmət rəisləri tərəfindən nümunə üzrə", "Tunel Qurğuları xidmətinin rəisi", "BMP-rəisi", "Distansiya rəisləri və Baş mühəndislər"], a: "A" },
+            { id: 288, q: "Texnoloji proses üzrə işlərin görüləcəyi obyektlərin siyahısını kim təsdiq edir?", o: ["Distansiya rəisləri və baş mühəndislər", "BMP rəisi", "Tunel Qurğuları xidməti rəisi", "Xidmət rəisləri."], a: "B" },
+            { id: 289, q: "Texnoloji proses üzrə işlər görmək üçün işçilər tunelə keçməzdən əvvəl qrupun başçısı nə etməlidir?", o: ["İşçiləri təlimatlandırmalıdır", "Müşahidəçi təyin etməlidir", "Tunelin qapılarını açmalıdır", "İşarə jileti geyməli və fənn götürməli."], a: "B" },
+            { id: 290, q: "Təmas relsindən gərginlik çıxarıldıqdan sonra hansı işçilərin tunelə keçməyə ixtiyarı var?", o: ["Gərginlik və tunel ştampı olan və HSM otağında HQ-5 jurnalından qeydiyyatdan keçməli", "Bütün metropoliten işçilərinin", "Ancaq Hərəkət xidmətinin işçiləri", "Hərəkət, yol, elektrik təchizat, İMB və rabitə xidmətinin işçiləri."], a: "B" },
+            { id: 291, q: "Təmas relsinə gərginliyin olub-olmamasını yoxlamağa başlamazdan əvvəl nə etmək lazımdır?", o: ["Tunelin qapılarını açmaq", "İşçi və qəza işıqlarını yandırmaq", "Dielektrik əlcəklər geyinmək", "QD əmrini gözləmək lazımdır."], a: "B" },
+            { id: 292, q: "Təmas relsində gərginliyin olub-olmaması gərginlik göstəricisi vasitəsilə hansı ardıcıllıqla yoxlanılır?", o: ["Latun ucluğunu hərəkət relsinə, toxundurmaq onu ayırmadan digər ucunu təmas relsinə", "Latun ucluğunu işarə lampası olan göstəricisini hərəkət relsinə, toxundurmaq onu ayırmadan digər ucunu təmas relsinə", "825 V – nəzarət göstəricisi vasitəsi ilə", "QD əmri alındıqdan sonra təmas relsindən gərginliyi yoxlamağa ehtiyac yoxdur."], a: "A" },
+            { id: 293, q: "Təmir işlərinin aparıldığı yerlər hansı müddətdən bir yanan tikinti zibillərindən tamamilə təmizlənməlidir?", o: ["Ayda bir dəfə", "İş vaxtı bitdikdən sonra", "Vaxt –vaxtında təmizlənməlidir", "Həftə ərzində."], a: "B" },
+            { id: 294, q: "Tikililərin yaxınlaşma əndazəsi sıx olan yerlərin siyahısını kim tərtib edir?", o: ["Xidməti rəisləri", "Tunel Qurğuları xidməti rəisi", "Yol xidməti rəisi", "Tikinti sahələrinin ustası."], a: "B" },
+            { id: 295, q: "Tikililərin yaxınlaşma əndazəsi sıx olan yerlərin siyahısını kim təsdiq edir?", o: ["BMP rəisi", "BMP-nin baş mühəndisi", "Xidmət rəisləri", "Tunel qurğular xidməti."], a: "A" },
+            { id: 296, q: "Tunel boyu hərəkət edən adama nə qadağandır?", o: ["Avadanlıqların, avtostopların, kabellərin, drossel atqılarının, ehtiyat relslərinin üzərinə ayaq qoymaq", "İşıq fənəri ilə getmək", "Banketkadan istifadə etmək", "Əlcək geyinmək."], a: "A" },
+            { id: 297, q: "Tunelə elektrik qatarı ilə aparılan işçiləri baş vaqonun hansı qapısından düşürmək olar?", o: ["Salonun 1-ci qapısından", "Salonun 4-cü qapısından", "Maşinistin kabinasının qapısından, salonun 2-ci və ya 3-cü qapısı", "Təmas relsində gərginlik olan zaman düşürtmək olmaz."], a: "C" },
+            { id: 298, q: "Tunelin işçi və qəza işıqlarının qoşulu vəziyyətdə nəyi bildirir?", o: ["Tuneldə adamların olmasını", "Gərginliyin kəsildiyini", "Yolun bağlı olduğunu", "Yoxlama vaxtını."], a: "A" },
+            { id: 299, q: "Tuneldə işin görülməsi müddətində yandırılmış işıqları nə vaxt və kim söndürür?", o: ["HSMM və HSQY", "HSM və HSQY", "İşçilər stansiyaya çıxması barədə QD-nin aldığı məlumat, əsasən verdiyi göstərişlə HSM", "İşçilərin stansiyaya çıxması barədə QD-nin aldığı məlumat əsasən verdiyi göstərişlə HSMM."], a: "C" },
+            { id: 300, q: "Tunelə yolun o biri üzünə (təmas relsi olan tərəfə) necə keçmək lazımdır?", o: ["Təmas relsinin üstündən keçmək", "Nəzərdə tutulmuş banketkalardan", "Eləcədə təmas relsinin ara boşluqlarından", "Təmas relsinin ara boşluqlarından və nəzərdə tutulmuş banketkalardan."], a: "D" },
+            { id: 301, q: "Tuneldə olarkən qatar gələndə işçilər harada və necə dayanmalıdır?", o: ["Oyuqlarda banketkanın – üstündə və ya rele şkafının çəpərlənmiş meydançasında", "Rele şkafının arxasında gizlənib kabellərdən yapışmalıdırlar", "İki relsin arasında, şpalların üstünə uzanmalıdırlar", "Təmas relsi ilə tunel divarının arasında dayanmalıdır."], a: "A" },
+            { id: 302, q: "Tuneldə yolda dayanmış vaqonun və ya hərəkət tərkibinin yanından keçmək olarmı?", o: ["Olmaz. Qatar hərəkətə başlaya bilər", "Olar, yolun təmas relsinin əks tərəfi ilə", "Olmaz. Qatar keçdikdən sonra", "Təmas relsindən gərginlik olmayan vaxt olar."], a: "B" },
+            { id: 303, q: "Tunelə gedən adamlar qrupuna müşahidəçini kim təyin edir?", o: ["Xidmət rəisləri", "Böyük usta", "Qrupun başçısı", "Distansiya rəisləri."], a: "C" },
+            { id: 304, q: "Tunelə keçid qaydalarının tələblərinin yerinə yetirilməsi kimlər üçün məcburidir?", o: ["Vəzifəsində T işarəsi olan bütün metropoliten işçiləri üçün", "Bütün metropoliten işçiləri və istifadədə olan tunellərdə iş görən və başqa tapşırıqlar yerinə yetirən digər təşkilatların işçiləri üçün", "Ancaq Hərəkət xidmətinin işçiləri üçün", "Hərəkət, yol, İMB və rabitə xidmətləri."], a: "B" },
+            { id: 305, q: "Tunelə və yerüstü sahələrə keçən işçilərdə hansı işarə ləvazimatları olmalıdır?", o: ["İki işarə fənəri, dörd işarə jileti", "Dörd işarə fənəri, dörd işarə jileti", "İşarə fənəri, işarə jileti", "İki əl-işarə diski."], a: "C" }
+        ].map(item => ({ ...item, cat: "tunnel_safety" }));
+
+        const questionsData = [...rawQuestions180, ...newQuestions181_305];
 
         const LETTERS = ["A", "B", "C", "D"];
         const STORAGE_KEY_WRONG = "metro_isare_wrong_ids_v1";
         const STORAGE_KEY_BEST = "metro_isare_best_score_v1";
         const STORAGE_KEY_SOUND = "metro_isare_sound_on_v1";
 
+        let currentCategory = "all";
+
+        // Tab sayğacını dinamik yenilə
+        document.getElementById("tabQuestions").textContent = `Suallar (${questionsData.length})`;
+        document.getElementById("startAllTitle").textContent = `Bütün suallar (${questionsData.length})`;
+        document.querySelector('[data-cat="all"]').textContent = `Hamısı (${questionsData.length})`;
+
         /* =========================================================
-           2. SƏS EFFEKTLƏRİ (WEB AUDIO API - OFLAYN)
+           2. SƏS EFFEKTLƏRİ
            ========================================================= */
         let audioCtx = null;
         let soundEnabled = true;
@@ -678,31 +790,22 @@
             playTone(659.25, 0.12, "triangle", 0.12, 0.07);
             playTone(783.99, 0.2, "triangle", 0.13, 0.14);
         }
-
         function playWrongSound() {
             playTone(220, 0.18, "sawtooth", 0.1, 0);
             playTone(165, 0.28, "sawtooth", 0.1, 0.12);
         }
-
-        function playTickSound() {
-            playTone(880, 0.045, "square", 0.04, 0);
-        }
-
+        function playTickSound() { playTone(880, 0.045, "square", 0.04, 0); }
         function playFinishSound() {
             playTone(523.25, 0.12, "triangle", 0.12, 0);
             playTone(659.25, 0.12, "triangle", 0.12, 0.1);
             playTone(783.99, 0.12, "triangle", 0.12, 0.2);
             playTone(1046.5, 0.3, "triangle", 0.14, 0.3);
         }
-
         function playWhistleSound() {
             playTone(950, 0.18, "sine", 0.07, 0);
             playTone(920, 0.15, "sine", 0.05, 0.2);
         }
-
-        function playBrakeSound() {
-            playTone(140, 0.12, "sawtooth", 0.04, 0);
-        }
+        function playBrakeSound() { playTone(140, 0.12, "sawtooth", 0.04, 0); }
 
         function updateSoundButtons() {
             const btn1 = document.getElementById("soundToggleBtn");
@@ -710,19 +813,17 @@
             if (btn1) btn1.textContent = soundEnabled ? "🔊 Səs: ON" : "🔇 Səs: OFF";
             if (btn2) btn2.textContent = soundEnabled ? "🔊" : "🔇";
         }
-
         function toggleSound() {
             soundEnabled = !soundEnabled;
             try { localStorage.setItem(STORAGE_KEY_SOUND, soundEnabled ? "1" : "0"); } catch (e) {}
             updateSoundButtons();
             if (soundEnabled) playTickSound();
         }
-
         document.getElementById("soundToggleBtn").addEventListener("click", toggleSound);
         document.getElementById("gameSoundToggleBtn").addEventListener("click", toggleSound);
 
         /* =========================================================
-           3. RÜTBƏ, REKORD VƏ SƏHVLƏRİN LOCALSTORAGE İDARƏETMƏSİ
+           3. RÜTBƏ, REKORD VƏ SƏHVLƏR
            ========================================================= */
         function getRank(points) {
             if (points >= 600) return "Baş dispetçer";
@@ -730,16 +831,12 @@
             if (points >= 100) return "Maşinist köməkçisi";
             return "Stajçı";
         }
-
         function getBestScore() {
             try {
                 const v = parseInt(localStorage.getItem(STORAGE_KEY_BEST) || "0", 10);
                 return Number.isFinite(v) && v > 0 ? v : 0;
-            } catch (e) {
-                return 0;
-            }
+            } catch (e) { return 0; }
         }
-
         function saveBestScore(val) {
             const best = getBestScore();
             if (val > best) {
@@ -748,40 +845,27 @@
             }
             return best;
         }
-
         function getWrongIds() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY_WRONG);
                 const parsed = raw ? JSON.parse(raw) : [];
                 return Array.isArray(parsed) ? parsed : [];
-            } catch (e) {
-                return [];
-            }
+            } catch (e) { return []; }
         }
-
         function saveWrongIds(ids) {
             try {
                 const unique = [...new Set(ids)].sort((a, b) => a - b);
                 localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify(unique));
-            } catch (e) {
-                // Ignore storage errors
-            }
+            } catch (e) {}
             updateWrongBadges();
         }
-
         function addWrongId(id) {
             const ids = getWrongIds();
-            if (!ids.includes(id)) {
-                ids.push(id);
-                saveWrongIds(ids);
-            }
+            if (!ids.includes(id)) { ids.push(id); saveWrongIds(ids); }
         }
-
         function removeWrongId(id) {
-            const ids = getWrongIds().filter(x => x !== id);
-            saveWrongIds(ids);
+            saveWrongIds(getWrongIds().filter(x => x !== id));
         }
-
         function updateWrongBadges() {
             const count = getWrongIds().length;
             const hint = document.getElementById("wrongCountHint");
@@ -789,11 +873,8 @@
             const startWrongBtn = document.getElementById("startWrongBtn");
             const clearWrap = document.getElementById("clearWrongWrap");
             const best = getBestScore();
-            const bestEl = document.getElementById("bestScoreSetup");
-            const rankEl = document.getElementById("rankSetup");
-            if (bestEl) bestEl.textContent = `${best} xal`;
-            if (rankEl) rankEl.textContent = getRank(best);
-
+            document.getElementById("bestScoreSetup").textContent = `${best} xal`;
+            document.getElementById("rankSetup").textContent = getRank(best);
             badgeSetup.textContent = count;
             if (count > 0) {
                 hint.textContent = `Səhv: ${count}`;
@@ -808,39 +889,27 @@
         }
 
         /* =========================================================
-           3. RƏQƏM VƏ AXTARIŞ VURĞULANMASI
+           4. MƏTN VURĞULAMA VƏ SUALLAR
            ========================================================= */
         function escapeHtml(str) {
-            return str
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
         }
-
         function highlightNumbers(text) {
             return escapeHtml(text).replace(/(\d+(?:[.,]\d+)?)/g, '<span class="num-highlight">$1</span>');
         }
-
         function highlightSearchTerm(text, query) {
             if (!query) return highlightNumbers(text);
             const escapedText = escapeHtml(text);
             const safeQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             const regex = new RegExp(`(${safeQuery})`, "gi");
-
-            const parts = escapedText.split(/(\d+(?:[.,]\d+)?)/g);
-            return parts.map(part => {
+            return escapedText.split(/(\d+(?:[.,]\d+)?)/g).map(part => {
                 if (/^\d+(?:[.,]\d+)?$/.test(part)) {
-                    const marked = part.replace(regex, '<mark class="search-mark">$1</mark>');
-                    return `<span class="num-highlight">${marked}</span>`;
+                    return `<span class="num-highlight">${part.replace(regex, '<mark class="search-mark">$1</mark>')}</span>`;
                 }
                 return part.replace(regex, '<mark class="search-mark">$1</mark>');
             }).join("");
         }
 
-        /* =========================================================
-           4. SUALLAR BÖLMƏSİ (ACCORDION + REAL VAXT AXTARIŞ)
-           ========================================================= */
         const questionsContainer = document.getElementById("questionsContainer");
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -856,10 +925,11 @@
             const frag = document.createDocumentFragment();
 
             questionsData.forEach(item => {
+                if (currentCategory !== "all" && item.cat !== currentCategory) return;
+
                 const qTextFull = `${item.id}. ${item.q}`;
                 const qMatch = qTextFull.toLowerCase().includes(lowerQuery);
                 const optMatch = item.o.some(opt => opt.toLowerCase().includes(lowerQuery));
-
                 if (query && !qMatch && !optMatch) return;
 
                 visibleCount++;
@@ -885,12 +955,15 @@
 
                 const contentWrapper = document.createElement("div");
                 contentWrapper.className = "accordion-content";
-
                 const innerDiv = document.createElement("div");
                 innerDiv.className = "accordion-inner";
-
                 const bodyDiv = document.createElement("div");
                 bodyDiv.className = "px-4 pb-4 pt-2 border-t border-slate-700/70 space-y-2";
+
+                const catBadge = document.createElement("div");
+                catBadge.className = "text-[11px] font-semibold text-orange-300/80 mb-1";
+                catBadge.textContent = CAT_LABELS[item.cat] || "";
+                bodyDiv.appendChild(catBadge);
 
                 item.o.forEach((optText, idx) => {
                     const letter = LETTERS[idx];
@@ -924,31 +997,31 @@
             });
 
             questionsContainer.appendChild(frag);
-
-            if (query) {
-                searchStatusText.innerHTML = `Axtarış nəticəsi: <strong class="text-orange-400">${visibleCount}</strong> sual tapıldı.`;
-            } else {
-                searchStatusText.textContent = "Sualın adına toxunun, variantlar açılsın. Düzgün cavab yaşıl rənglə işarələnib.";
-            }
-
-            if (visibleCount === 0) {
-                noResultsMsg.classList.remove("hidden");
-            } else {
-                noResultsMsg.classList.add("hidden");
-            }
+            searchStatusText.innerHTML = query
+                ? `Axtarış nəticəsi: <strong class="text-orange-400">${visibleCount}</strong> sual tapıldı.`
+                : "Sualın adına toxunun, variantlar açılsın. Düzgün cavab yaşıl rənglə işarələnib.";
+            noResultsMsg.classList.toggle("hidden", visibleCount > 0);
         }
+
+        document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentCategory = btn.dataset.cat;
+                document.querySelectorAll(".cat-filter-btn").forEach(b => {
+                    b.className = "cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-600 hover:bg-slate-700 transition";
+                });
+                btn.className = "cat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-white transition";
+                renderQuestions(searchInput.value);
+            });
+        });
 
         let searchTimer = null;
         searchInput.addEventListener("input", e => {
             const val = e.target.value;
             clearSearchBtn.classList.toggle("hidden", val.length === 0);
-            if (questionsSection.classList.contains("hidden")) {
-                switchTab("questions");
-            }
+            if (questionsSection.classList.contains("hidden")) switchTab("questions");
             clearTimeout(searchTimer);
             searchTimer = setTimeout(() => renderQuestions(val), 80);
         });
-
         clearSearchBtn.addEventListener("click", () => {
             searchInput.value = "";
             clearSearchBtn.classList.add("hidden");
@@ -957,28 +1030,16 @@
         });
 
         /* =========================================================
-           5. ŞRİFT ÖLÇÜSÜ İDARƏETMƏSİ (A− / A+)
+           5. ŞRİFT ÖLÇÜSÜ VƏ TABLAR
            ========================================================= */
         let currentFontSize = 15;
-        function updateFontSize() {
-            document.documentElement.style.setProperty("--app-font-size", currentFontSize + "px");
-        }
         document.getElementById("fontDecBtn").addEventListener("click", () => {
-            if (currentFontSize > 12) {
-                currentFontSize -= 1;
-                updateFontSize();
-            }
+            if (currentFontSize > 12) { currentFontSize--; document.documentElement.style.setProperty("--app-font-size", currentFontSize + "px"); }
         });
         document.getElementById("fontIncBtn").addEventListener("click", () => {
-            if (currentFontSize < 22) {
-                currentFontSize += 1;
-                updateFontSize();
-            }
+            if (currentFontSize < 22) { currentFontSize++; document.documentElement.style.setProperty("--app-font-size", currentFontSize + "px"); }
         });
 
-        /* =========================================================
-           6. TAB KEÇİDLƏRİ
-           ========================================================= */
         const tabQuestions = document.getElementById("tabQuestions");
         const tabQuiz = document.getElementById("tabQuiz");
         const tabGame = document.getElementById("tabGame");
@@ -993,27 +1054,19 @@
             questionsSection.classList.toggle("hidden", tab !== "questions");
             quizSection.classList.toggle("hidden", tab !== "quiz");
             gameSection.classList.toggle("hidden", tab !== "game");
-
             tabQuestions.className = tab === "questions" ? TAB_ACTIVE : TAB_IDLE;
             tabQuiz.className = tab === "quiz" ? TAB_ACTIVE : TAB_IDLE;
             tabGame.className = tab === "game" ? TAB_ACTIVE : TAB_IDLE;
-
-            if (tab === "quiz") {
-                updateWrongBadges();
-            } else {
-                stopQuizTimer();
-            }
-            if (tab === "game") {
-                resizeGameCanvas();
-                drawGame();
-            }
+            if (tab === "quiz") updateWrongBadges();
+            else stopQuizTimer();
+            if (tab === "game") { resizeGameCanvas(); drawGame(); }
         }
         tabQuestions.addEventListener("click", () => switchTab("questions"));
         tabQuiz.addEventListener("click", () => switchTab("quiz"));
         tabGame.addEventListener("click", () => switchTab("game"));
 
         /* =========================================================
-           7. VİKTORİNA MƏNTİQİ (OYUNLAŞDIRILMIŞ)
+           6. VİKTORİNA MƏNTİQİ
            ========================================================= */
         const quizSetupView = document.getElementById("quizSetupView");
         const quizActiveView = document.getElementById("quizActiveView");
@@ -1031,11 +1084,11 @@
         const comboBadge = document.getElementById("comboBadge");
         const liveRankText = document.getElementById("liveRankText");
         const fiftyFiftyBtn = document.getElementById("fiftyFiftyBtn");
+        const quizCategorySelect = document.getElementById("quizCategorySelect");
 
         let selectedTimerSeconds = 30;
         let timerInterval = null;
         let timeLeft = 30;
-
         let activeQuizList = [];
         let currentIndex = 0;
         let correctCount = 0;
@@ -1047,7 +1100,17 @@
         let sessionWrongIds = [];
         let answered = false;
 
-        // Taymer seçim düymələri
+        function getQuizPoolByCategory() {
+            const cat = quizCategorySelect.value;
+            if (cat === "all") return [...questionsData];
+            return questionsData.filter(q => q.cat === cat);
+        }
+
+        quizCategorySelect.addEventListener("change", () => {
+            const pool = getQuizPoolByCategory();
+            document.getElementById("startAllTitle").textContent = `Bütün suallar (${pool.length})`;
+        });
+
         document.querySelectorAll(".timer-opt").forEach(btn => {
             btn.addEventListener("click", () => {
                 selectedTimerSeconds = parseInt(btn.dataset.timer, 10) || 0;
@@ -1066,29 +1129,18 @@
             }
             return copy;
         }
-
         function stopQuizTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
         }
-
         function updateLivesUI() {
             livesDisplay.textContent = "♥".repeat(Math.max(0, lives)) + "♡".repeat(Math.max(0, 3 - lives));
         }
-
         function updateScoreUI() {
             quizScoreBadge.textContent = `${scorePoints} xal`;
             liveRankText.textContent = `Rütbə: ${getRank(scorePoints)}`;
-            if (combo >= 2) {
-                comboBadge.textContent = `x${Math.min(combo, 5)}`;
-                comboBadge.classList.remove("hidden");
-            } else {
-                comboBadge.classList.add("hidden");
-            }
+            if (combo >= 2) { comboBadge.textContent = `x${Math.min(combo, 5)}`; comboBadge.classList.remove("hidden"); }
+            else { comboBadge.classList.add("hidden"); }
         }
-
         function showQuizSetup() {
             stopQuizTimer();
             quizSetupView.classList.remove("hidden");
@@ -1096,25 +1148,17 @@
             quizResultView.classList.add("hidden");
             updateWrongBadges();
         }
-
         function startQuiz(list) {
             if (!list || list.length === 0) return;
             ensureAudioCtx();
             activeQuizList = list;
-            currentIndex = 0;
-            correctCount = 0;
-            wrongCountSession = 0;
-            scorePoints = 0;
-            combo = 0;
-            lives = 3;
-            fiftyFiftyUsed = false;
-            sessionWrongIds = [];
+            currentIndex = 0; correctCount = 0; wrongCountSession = 0; scorePoints = 0;
+            combo = 0; lives = 3; fiftyFiftyUsed = false; sessionWrongIds = [];
             quizSetupView.classList.add("hidden");
             quizResultView.classList.add("hidden");
             quizActiveView.classList.remove("hidden");
             loadQuizQuestion();
         }
-
         function startQuestionTimer() {
             stopQuizTimer();
             if (selectedTimerSeconds <= 0) {
@@ -1125,7 +1169,6 @@
             timeLeft = selectedTimerSeconds;
             timerDisplay.textContent = `${timeLeft}s`;
             timerDisplay.className = "bg-slate-800 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-full font-bold text-xs sm:text-sm";
-
             timerInterval = setInterval(() => {
                 if (answered) { stopQuizTimer(); return; }
                 timeLeft--;
@@ -1134,34 +1177,24 @@
                     timerDisplay.className = "bg-red-900/60 text-red-300 border border-red-500 px-2.5 py-1 rounded-full font-bold text-xs sm:text-sm animate-pulse";
                     playTickSound();
                 }
-                if (timeLeft <= 0) {
-                    stopQuizTimer();
-                    handleQuizTimeout();
-                }
+                if (timeLeft <= 0) { stopQuizTimer(); handleQuizTimeout(); }
             }, 1000);
         }
-
         function loadQuizQuestion() {
             answered = false;
             const item = activeQuizList[currentIndex];
             const total = activeQuizList.length;
-
             quizProgressText.textContent = `Sual ${currentIndex + 1} / ${total}`;
-            updateScoreUI();
-            updateLivesUI();
+            updateScoreUI(); updateLivesUI();
             quizProgressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
-
             fiftyFiftyBtn.disabled = fiftyFiftyUsed;
             fiftyFiftyBtn.textContent = fiftyFiftyUsed ? "50/50 (istifadə)" : "50/50";
-
-            quizQuestionMeta.textContent = `Sual #${item.id}`;
+            quizQuestionMeta.textContent = `Sual #${item.id} • ${CAT_LABELS[item.cat] || ""}`;
             quizQuestionText.innerHTML = highlightNumbers(item.q);
-
             quizFeedbackBox.classList.add("hidden");
             quizFeedbackBox.innerHTML = "";
             nextQuestionBtn.classList.add("hidden");
             quizOptionsContainer.innerHTML = "";
-
             item.o.forEach((optText, idx) => {
                 const letter = LETTERS[idx];
                 const btn = document.createElement("button");
@@ -1172,178 +1205,103 @@
                 btn.addEventListener("click", () => handleQuizAnswer(letter));
                 quizOptionsContainer.appendChild(btn);
             });
-
             startQuestionTimer();
         }
-
         fiftyFiftyBtn.addEventListener("click", () => {
             if (answered || fiftyFiftyUsed) return;
             const item = activeQuizList[currentIndex];
-            const buttons = Array.from(quizOptionsContainer.querySelectorAll("button"));
-            const wrongBtns = buttons.filter(b => b.dataset.letter !== item.a);
-            shuffleArray(wrongBtns).slice(0, 2).forEach(b => {
-                b.disabled = true;
-                b.classList.add("opacity-25", "line-through");
-            });
-            fiftyFiftyUsed = true;
-            fiftyFiftyBtn.disabled = true;
-            fiftyFiftyBtn.textContent = "50/50 (istifadə)";
+            const wrongBtns = Array.from(quizOptionsContainer.querySelectorAll("button")).filter(b => b.dataset.letter !== item.a);
+            shuffleArray(wrongBtns).slice(0, 2).forEach(b => { b.disabled = true; b.classList.add("opacity-25", "line-through"); });
+            fiftyFiftyUsed = true; fiftyFiftyBtn.disabled = true; fiftyFiftyBtn.textContent = "50/50 (istifadə)";
             playTickSound();
         });
-
         function handleQuizTimeout() {
             if (answered) return;
-            answered = true;
-            playWrongSound();
-            combo = 0;
-            lives--;
-            wrongCountSession++;
+            answered = true; playWrongSound(); combo = 0; lives--; wrongCountSession++;
             const item = activeQuizList[currentIndex];
             const correctIdx = LETTERS.indexOf(item.a);
-            addWrongId(item.id);
-            sessionWrongIds.push(item.id);
-
+            addWrongId(item.id); sessionWrongIds.push(item.id);
             quizOptionsContainer.querySelectorAll("button").forEach((btn, idx) => {
                 btn.disabled = true;
-                if (idx === correctIdx) {
-                    btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-green-900/45 border border-green-500 text-green-100 font-semibold flex items-start gap-3";
-                } else {
-                    btn.classList.add("opacity-45");
-                }
+                if (idx === correctIdx) btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-green-900/45 border border-green-500 text-green-100 font-semibold flex items-start gap-3";
+                else btn.classList.add("opacity-45");
             });
-
-            updateLivesUI();
-            updateScoreUI();
+            updateLivesUI(); updateScoreUI();
             quizFeedbackBox.innerHTML = `<strong class="text-red-400">Vaxt bitdi! (-1 can)</strong> Düzgün variant: <strong class="text-green-400">${item.a}</strong> — ${highlightNumbers(item.o[correctIdx])}`;
             quizFeedbackBox.classList.remove("hidden");
-
             const isGameOver = lives <= 0 || currentIndex >= activeQuizList.length - 1;
             nextQuestionBtn.textContent = isGameOver ? "Nəticəyə bax →" : "Növbəti sual →";
             nextQuestionBtn.classList.remove("hidden");
         }
-
         function handleQuizAnswer(selectedLetter) {
             if (answered) return;
-            answered = true;
-            stopQuizTimer();
-
+            answered = true; stopQuizTimer();
             const item = activeQuizList[currentIndex];
             const correctIdx = LETTERS.indexOf(item.a);
             const selectedIdx = LETTERS.indexOf(selectedLetter);
-            const buttons = quizOptionsContainer.querySelectorAll("button");
-
-            buttons.forEach((btn, idx) => {
+            quizOptionsContainer.querySelectorAll("button").forEach((btn, idx) => {
                 btn.disabled = true;
                 btn.classList.remove("hover:bg-slate-700/90");
-                if (idx === correctIdx) {
-                    btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-green-900/45 border border-green-500 text-green-100 font-semibold flex items-start gap-3";
-                } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
-                    btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-red-900/45 border border-red-500 text-red-100 font-medium flex items-start gap-3";
-                } else {
-                    btn.classList.add("opacity-45");
-                }
+                if (idx === correctIdx) btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-green-900/45 border border-green-500 text-green-100 font-semibold flex items-start gap-3";
+                else if (idx === selectedIdx) btn.className = "w-full text-left px-4 py-3.5 rounded-xl bg-red-900/45 border border-red-500 text-red-100 font-medium flex items-start gap-3";
+                else btn.classList.add("opacity-45");
             });
-
             if (selectedLetter === item.a) {
-                correctCount++;
-                combo++;
+                correctCount++; combo++;
                 const mult = Math.min(combo, 5);
                 const timeBonus = selectedTimerSeconds > 0 ? Math.max(0, Math.round(timeLeft / 3)) : 5;
                 const earned = 10 * mult + timeBonus;
-                scorePoints += earned;
-                removeWrongId(item.id);
-                playCorrectSound();
+                scorePoints += earned; removeWrongId(item.id); playCorrectSound();
                 quizFeedbackBox.innerHTML = `<strong class="text-green-400">Düzgün cavab! (+${earned} xal)</strong>${combo >= 2 ? ` <span class="text-orange-300 font-semibold">Kombo x${mult}!</span>` : ""} Variant: <strong>${item.a}</strong>`;
             } else {
-                combo = 0;
-                lives--;
-                wrongCountSession++;
-                addWrongId(item.id);
-                sessionWrongIds.push(item.id);
-                playWrongSound();
+                combo = 0; lives--; wrongCountSession++; addWrongId(item.id); sessionWrongIds.push(item.id); playWrongSound();
                 quizFeedbackBox.innerHTML = `<strong class="text-red-400">Səhv cavab (-1 can).</strong> Düzgün variant: <strong class="text-green-400">${item.a}</strong> — ${highlightNumbers(item.o[correctIdx])}`;
             }
-
-            updateLivesUI();
-            updateScoreUI();
+            updateLivesUI(); updateScoreUI();
             quizFeedbackBox.classList.remove("hidden");
             const isGameOver = lives <= 0 || currentIndex >= activeQuizList.length - 1;
             nextQuestionBtn.textContent = isGameOver ? "Nəticəyə bax →" : "Növbəti sual →";
             nextQuestionBtn.classList.remove("hidden");
         }
-
         nextQuestionBtn.addEventListener("click", () => {
-            if (lives <= 0 || currentIndex >= activeQuizList.length - 1) {
-                showQuizResults();
-            } else {
-                currentIndex++;
-                loadQuizQuestion();
-            }
+            if (lives <= 0 || currentIndex >= activeQuizList.length - 1) showQuizResults();
+            else { currentIndex++; loadQuizQuestion(); }
         });
-
         function showQuizResults() {
-            stopQuizTimer();
-            playFinishSound();
-            quizActiveView.classList.add("hidden");
-            quizResultView.classList.remove("hidden");
-
-            const best = saveBestScore(scorePoints);
-            const rank = getRank(scorePoints);
-
+            stopQuizTimer(); playFinishSound();
+            quizActiveView.classList.add("hidden"); quizResultView.classList.remove("hidden");
+            const best = saveBestScore(scorePoints); const rank = getRank(scorePoints);
             document.getElementById("resScore").textContent = scorePoints;
             document.getElementById("resBest").textContent = best;
             document.getElementById("resCorrect").textContent = correctCount;
             document.getElementById("resWrong").textContent = wrongCountSession;
             document.getElementById("resultRankBadge").textContent = `Rütbə: ${rank}`;
-
             const emoji = document.getElementById("resultEmoji");
             const title = document.getElementById("resultTitle");
             const summary = document.getElementById("resultSummaryText");
-
-            if (lives <= 0) {
-                emoji.textContent = "💔";
-                title.textContent = "Canlar bitdi!";
-                summary.textContent = "Səhv etdiyiniz suallar yadda saxlanıldı. Yenidən sınayıb rekordunuzu yeniləyin.";
-            } else if (wrongCountSession === 0) {
-                emoji.textContent = "🏆";
-                title.textContent = "Mükəmməl!";
-                summary.textContent = "Bütün suallara səhvsiz cavab verdiniz!";
-            } else {
-                emoji.textContent = "🎯";
-                title.textContent = "Viktorina bitdi!";
-                summary.textContent = `Toplam ${scorePoints} xal qazandınız. Rütbəniz: ${rank}.`;
-            }
-
+            if (lives <= 0) { emoji.textContent = "💔"; title.textContent = "Canlar bitdi!"; summary.textContent = "Səhv etdiyiniz suallar yadda saxlanıldı."; }
+            else if (wrongCountSession === 0) { emoji.textContent = "🏆"; title.textContent = "Mükəmməl!"; summary.textContent = "Bütün suallara səhvsiz cavab verdiniz!"; }
+            else { emoji.textContent = "🎯"; title.textContent = "Viktorina bitdi!"; summary.textContent = `Toplam ${scorePoints} xal qazandınız. Rütbəniz: ${rank}.`; }
             const retryBtn = document.getElementById("retryWrongFromResultBtn");
-            if (sessionWrongIds.length > 0) {
-                retryBtn.classList.remove("hidden");
-                retryBtn.textContent = `Səhvləri təkrarla (${sessionWrongIds.length})`;
-            } else {
-                retryBtn.classList.add("hidden");
-            }
+            if (sessionWrongIds.length > 0) { retryBtn.classList.remove("hidden"); retryBtn.textContent = `Səhvləri təkrarla (${sessionWrongIds.length})`; }
+            else retryBtn.classList.add("hidden");
             updateWrongBadges();
         }
-
-        // Düymə hadisələri
-        document.getElementById("startAllBtn").addEventListener("click", () => startQuiz([...questionsData]));
-        document.getElementById("startRandom20Btn").addEventListener("click", () => startQuiz(shuffleArray(questionsData).slice(0, 20)));
+        document.getElementById("startAllBtn").addEventListener("click", () => startQuiz(getQuizPoolByCategory()));
+        document.getElementById("startRandom20Btn").addEventListener("click", () => startQuiz(shuffleArray(getQuizPoolByCategory()).slice(0, 20)));
         document.getElementById("startWrongBtn").addEventListener("click", () => {
             const wrongIds = getWrongIds();
-            const list = questionsData.filter(item => wrongIds.includes(item.id));
-            startQuiz(list);
+            startQuiz(questionsData.filter(item => wrongIds.includes(item.id)));
         });
-        document.getElementById("clearWrongBtn").addEventListener("click", () => {
-            saveWrongIds([]);
-        });
+        document.getElementById("clearWrongBtn").addEventListener("click", () => saveWrongIds([]));
         document.getElementById("backToMenuBtn").addEventListener("click", showQuizSetup);
         document.getElementById("backToSetupFromResultBtn").addEventListener("click", showQuizSetup);
         document.getElementById("retryWrongFromResultBtn").addEventListener("click", () => {
-            const list = questionsData.filter(item => sessionWrongIds.includes(item.id));
-            startQuiz(list);
+            startQuiz(questionsData.filter(item => sessionWrongIds.includes(item.id)));
         });
 
         /* =========================================================
-           8. MİNİ-OYUN: "QATARI VAXTINDA SAXLA" (2D CANVAS)
+           7. MİNİ-OYUN: "QATARI VAXTINDA SAXLA"
            ========================================================= */
         const gameCanvas = document.getElementById("gameCanvas");
         const gCtx = gameCanvas.getContext("2d");
@@ -1353,19 +1311,7 @@
         const gameLivesEl = document.getElementById("gameLives");
         const gameStatusMsg = document.getElementById("gameStatusMsg");
 
-        let gState = {
-            running: false,
-            speed: 0,           // km/saat
-            distance: 0,        // m
-            score: 0,
-            lives: 3,
-            signal: "green",    // green | yellow | red
-            stopLineDist: 280,  // m qatardan irəlidə
-            keys: { accel: false, brake: false },
-            lastTime: 0,
-            rafId: null,
-            signalTimer: 0
-        };
+        let gState = { running: false, speed: 0, distance: 0, score: 0, lives: 3, signal: "green", stopLineDist: 280, keys: { accel: false, brake: false }, lastTime: 0, rafId: null, signalTimer: 0 };
 
         function resizeGameCanvas() {
             const rect = gameCanvas.getBoundingClientRect();
@@ -1376,287 +1322,149 @@
             gameCanvas.height = Math.round(h * dpr);
             gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-
-        function setGameStatus(msg) {
-            gameStatusMsg.textContent = msg;
-        }
-
+        function setGameStatus(msg) { gameStatusMsg.textContent = msg; }
         function updateGameHUD() {
             gameScoreEl.textContent = Math.floor(gState.score);
             gameSpeedEl.textContent = `${Math.round(gState.speed)} km/s`;
             gameDistEl.textContent = `${Math.round(gState.distance)} m`;
             gameLivesEl.textContent = "♥".repeat(Math.max(0, gState.lives)) + "♡".repeat(Math.max(0, 3 - gState.lives));
         }
-
         function startMiniGame() {
             ensureAudioCtx();
             if (gState.rafId) cancelAnimationFrame(gState.rafId);
-            gState = {
-                running: true,
-                speed: 25,
-                distance: 0,
-                score: 0,
-                lives: 3,
-                signal: "green",
-                stopLineDist: 220,
-                keys: { accel: false, brake: false },
-                lastTime: performance.now(),
-                rafId: null,
-                signalTimer: 4
-            };
+            gState = { running: true, speed: 25, distance: 0, score: 0, lives: 3, signal: "green", stopLineDist: 220, keys: { accel: false, brake: false }, lastTime: performance.now(), rafId: null, signalTimer: 4 };
             resizeGameCanvas();
             setGameStatus("Yaşıl işıq! Sürətlən, amma svetoforu izlə.");
-            playWhistleSound();
-            updateGameHUD();
+            playWhistleSound(); updateGameHUD();
             gState.rafId = requestAnimationFrame(gameLoop);
         }
-
         function gameLoseLife(reason) {
-            gState.lives--;
-            playWrongSound();
-            setGameStatus(`${reason} (-1 can)`);
+            gState.lives--; playWrongSound(); setGameStatus(`${reason} (-1 can)`);
             if (gState.lives <= 0) {
-                gState.running = false;
-                gState.speed = 0;
+                gState.running = false; gState.speed = 0;
                 setGameStatus(`Oyun bitdi! Yekun xal: ${Math.floor(gState.score)}. "Başla / Yenidən başla" basın.`);
-                updateGameHUD();
-                drawGame();
-                return true;
+                updateGameHUD(); drawGame(); return true;
             }
-            gState.speed = 0;
-            gState.signal = "green";
-            gState.stopLineDist = 220 + Math.random() * 80;
-            gState.signalTimer = 4.5;
-            updateGameHUD();
-            return false;
+            gState.speed = 0; gState.signal = "green"; gState.stopLineDist = 220 + Math.random() * 80; gState.signalTimer = 4.5;
+            updateGameHUD(); return false;
         }
-
         function gameLoop(now) {
             if (!gState.running) return;
             const dt = Math.min(0.05, (now - gState.lastTime) / 1000);
             gState.lastTime = now;
-
-            // İdarəetmə
-            if (gState.keys.accel) {
-                gState.speed = Math.min(80, gState.speed + 26 * dt);
-            } else if (gState.keys.brake) {
-                gState.speed = Math.max(0, gState.speed - 38 * dt);
-            } else {
-                gState.speed = Math.max(0, gState.speed - 5 * dt);
-            }
-
-            // Hərəkət (m/san təqribi: km/s / 3.6)
+            if (gState.keys.accel) gState.speed = Math.min(80, gState.speed + 26 * dt);
+            else if (gState.keys.brake) gState.speed = Math.max(0, gState.speed - 38 * dt);
+            else gState.speed = Math.max(0, gState.speed - 5 * dt);
             const moveM = (gState.speed / 3.6) * dt * 2.2;
-            gState.distance += moveM;
-            gState.stopLineDist -= moveM;
-
-            if (gState.signal === "green" && gState.speed > 10) {
-                gState.score += dt * 4;
-            }
-
-            // Svetofor mərhələləri
+            gState.distance += moveM; gState.stopLineDist -= moveM;
+            if (gState.signal === "green" && gState.speed > 10) gState.score += dt * 4;
             if (gState.signal === "green") {
                 gState.signalTimer -= dt;
-                if (gState.signalTimer <= 0) {
-                    gState.signal = "yellow";
-                    gState.stopLineDist = 140;
-                    setGameStatus("Sarı işıq! Sürəti 20 km/saat-dan aşağı sal!");
-                    playTickSound();
-                }
+                if (gState.signalTimer <= 0) { gState.signal = "yellow"; gState.stopLineDist = 140; setGameStatus("Sarı işıq! Sürəti 20 km/saat-dan aşağı sal!"); playTickSound(); }
             } else if (gState.signal === "yellow") {
                 if (gState.stopLineDist < 65) {
-                    if (gState.speed > 24) {
-                        if (gameLoseLife("Sarıda çox sürətli getdin!")) return;
-                    } else {
-                        gState.signal = "red";
-                        setGameStatus("Qırmızı işıq! Dayanma xəttində qatarı tam saxla!");
-                        playTickSound();
-                    }
+                    if (gState.speed > 24) { if (gameLoseLife("Sarıda çox sürətli getdin!")) return; }
+                    else { gState.signal = "red"; setGameStatus("Qırmızı işıq! Dayanma xəttində qatarı tam saxla!"); playTickSound(); }
                 }
             } else if (gState.signal === "red") {
                 if (gState.stopLineDist <= 18 && gState.stopLineDist >= -12 && gState.speed < 2) {
-                    gState.score += 50;
-                    playCorrectSound();
-                    setGameStatus("Əla dayanış! +50 xal. Növbəti yaşıl işıq açıldı.");
-                    gState.signal = "green";
-                    gState.stopLineDist = 240 + Math.random() * 80;
-                    gState.signalTimer = 4.5;
+                    gState.score += 50; playCorrectSound(); setGameStatus("Əla dayanış! +50 xal. Növbəti yaşıl işıq açıldı.");
+                    gState.signal = "green"; gState.stopLineDist = 240 + Math.random() * 80; gState.signalTimer = 4.5;
                 } else if (gState.stopLineDist < -18) {
                     if (gameLoseLife("Qırmızı işığı keçdin / dayanma xəttini ötdün!")) return;
                 }
             }
-
-            updateGameHUD();
-            drawGame();
+            updateGameHUD(); drawGame();
             gState.rafId = requestAnimationFrame(gameLoop);
         }
-
         function drawGame() {
             const w = gameCanvas.clientWidth || 320;
             const h = gameCanvas.clientHeight || 220;
             gCtx.clearRect(0, 0, w, h);
-
-            // Tunel fonu
-            gCtx.fillStyle = "#0b1120";
-            gCtx.fillRect(0, 0, w, h);
-
-            // Tunel tağları (hərəkət illüziyası)
+            gCtx.fillStyle = "#0b1120"; gCtx.fillRect(0, 0, w, h);
             const offset = (gState.distance * 5) % 80;
             gCtx.fillStyle = "#162033";
-            for (let x = -offset; x < w + 80; x += 80) {
-                gCtx.fillRect(x, 0, 12, h - 42);
-            }
-
-            // Platforma
-            gCtx.fillStyle = "#1e293b";
-            gCtx.fillRect(0, h - 56, w, 16);
-            gCtx.fillStyle = "#f97316";
-            gCtx.fillRect(0, h - 42, w, 3);
-
-            // Relslər
-            gCtx.fillStyle = "#475569";
-            gCtx.fillRect(0, h - 32, w, 4);
+            for (let x = -offset; x < w + 80; x += 80) gCtx.fillRect(x, 0, 12, h - 42);
+            gCtx.fillStyle = "#1e293b"; gCtx.fillRect(0, h - 56, w, 16);
+            gCtx.fillStyle = "#f97316"; gCtx.fillRect(0, h - 42, w, 3);
+            gCtx.fillStyle = "#475569"; gCtx.fillRect(0, h - 32, w, 4);
             gCtx.fillStyle = "#334155";
-            for (let x = -((gState.distance * 8) % 28); x < w + 28; x += 28) {
-                gCtx.fillRect(x, h - 28, 10, 6);
-            }
-
-            // Dayanma xətti və Svetofor mövqeyi
+            for (let x = -((gState.distance * 8) % 28); x < w + 28; x += 28) gCtx.fillRect(x, h - 28, 10, 6);
             const trainFrontX = Math.round(w * 0.34);
             const stopX = trainFrontX + gState.stopLineDist * 2.1;
-
             if (stopX > -40 && stopX < w + 80) {
-                // Dayanma xətti
-                gCtx.fillStyle = "#ef4444";
-                gCtx.fillRect(stopX - 3, h - 62, 6, 36);
-
-                // Svetofor dirəyi
-                gCtx.fillStyle = "#64748b";
-                gCtx.fillRect(stopX - 2, h - 148, 4, 86);
-                gCtx.fillStyle = "#0f172a";
-                gCtx.strokeStyle = "#475569";
-                gCtx.lineWidth = 2;
-                gCtx.beginPath();
-                gCtx.roundRect(stopX - 13, h - 166, 26, 62, 8);
-                gCtx.fill();
-                gCtx.stroke();
-
-                const lightColors = [
+                gCtx.fillStyle = "#ef4444"; gCtx.fillRect(stopX - 3, h - 62, 6, 36);
+                gCtx.fillStyle = "#64748b"; gCtx.fillRect(stopX - 2, h - 148, 4, 86);
+                gCtx.fillStyle = "#0f172a"; gCtx.strokeStyle = "#475569"; gCtx.lineWidth = 2;
+                gCtx.beginPath(); gCtx.roundRect(stopX - 13, h - 166, 26, 62, 8); gCtx.fill(); gCtx.stroke();
+                [
                     { y: h - 152, on: gState.signal === "red", c: "#ef4444", off: "#3b1116" },
                     { y: h - 135, on: gState.signal === "yellow", c: "#facc15", off: "#3b3011" },
                     { y: h - 118, on: gState.signal === "green", c: "#22c55e", off: "#103820" }
-                ];
-                lightColors.forEach(l => {
-                    gCtx.beginPath();
-                    gCtx.arc(stopX, l.y, 6, 0, Math.PI * 2);
+                ].forEach(l => {
+                    gCtx.beginPath(); gCtx.arc(stopX, l.y, 6, 0, Math.PI * 2);
                     gCtx.fillStyle = l.on ? l.c : l.off;
-                    if (l.on) {
-                        gCtx.shadowColor = l.c;
-                        gCtx.shadowBlur = 12;
-                    } else {
-                        gCtx.shadowBlur = 0;
-                    }
+                    gCtx.shadowColor = l.on ? l.c : "transparent";
+                    gCtx.shadowBlur = l.on ? 12 : 0;
                     gCtx.fill();
                 });
                 gCtx.shadowBlur = 0;
             }
-
-            // Metro qatarı
             const trainW = Math.min(130, w * 0.32);
             const trainX = trainFrontX - trainW;
             const trainY = h - 76;
-            gCtx.fillStyle = "#e2e8f0";
-            gCtx.beginPath();
-            gCtx.roundRect(trainX, trainY, trainW, 42, 8);
-            gCtx.fill();
-
-            // Qırmızı/narıncı zolaq
-            gCtx.fillStyle = "#f97316";
-            gCtx.fillRect(trainX, trainY + 26, trainW, 7);
-
-            // Pəncərələr
+            gCtx.fillStyle = "#e2e8f0"; gCtx.beginPath(); gCtx.roundRect(trainX, trainY, trainW, 42, 8); gCtx.fill();
+            gCtx.fillStyle = "#f97316"; gCtx.fillRect(trainX, trainY + 26, trainW, 7);
             gCtx.fillStyle = "#0f172a";
-            for (let px = trainX + 10; px < trainFrontX - 24; px += 22) {
-                gCtx.fillRect(px, trainY + 8, 14, 12);
-            }
-            // Ön şüşə və projektor
-            gCtx.fillStyle = "#38bdf8";
-            gCtx.fillRect(trainFrontX - 18, trainY + 8, 12, 13);
-            gCtx.fillStyle = "#fef08a";
-            gCtx.beginPath();
-            gCtx.arc(trainFrontX - 2, trainY + 32, 4, 0, Math.PI * 2);
-            gCtx.fill();
-
-            // Təkərlər
-            gCtx.fillStyle = "#020617";
-            gCtx.beginPath();
+            for (let px = trainX + 10; px < trainFrontX - 24; px += 22) gCtx.fillRect(px, trainY + 8, 14, 12);
+            gCtx.fillStyle = "#38bdf8"; gCtx.fillRect(trainFrontX - 18, trainY + 8, 12, 13);
+            gCtx.fillStyle = "#fef08a"; gCtx.beginPath(); gCtx.arc(trainFrontX - 2, trainY + 32, 4, 0, Math.PI * 2); gCtx.fill();
+            gCtx.fillStyle = "#020617"; gCtx.beginPath();
             gCtx.arc(trainX + 20, h - 32, 6, 0, Math.PI * 2);
             gCtx.arc(trainFrontX - 20, h - 32, 6, 0, Math.PI * 2);
             gCtx.fill();
         }
-
-        // Mobil və siçan düymələri
         function bindHoldButton(el, keyName) {
             const on = e => { e.preventDefault(); gState.keys[keyName] = true; if (keyName === "brake" && gState.running) playBrakeSound(); };
             const off = () => { gState.keys[keyName] = false; };
-            el.addEventListener("mousedown", on);
-            el.addEventListener("touchstart", on, { passive: false });
-            window.addEventListener("mouseup", off);
-            window.addEventListener("touchend", off);
-            el.addEventListener("mouseleave", off);
+            el.addEventListener("mousedown", on); el.addEventListener("touchstart", on, { passive: false });
+            window.addEventListener("mouseup", off); window.addEventListener("touchend", off); el.addEventListener("mouseleave", off);
         }
         bindHoldButton(document.getElementById("btnAccel"), "accel");
         bindHoldButton(document.getElementById("btnBrake"), "brake");
-
         document.getElementById("btnEmergency").addEventListener("click", () => {
             if (!gState.running) return;
-            gState.speed = Math.max(0, gState.speed - 35);
-            playBrakeSound();
+            gState.speed = Math.max(0, gState.speed - 35); playBrakeSound();
         });
         document.getElementById("btnGameRestart").addEventListener("click", startMiniGame);
-
-        // Klaviatura dəstəyi
         window.addEventListener("keydown", e => {
             if (gameSection.classList.contains("hidden")) return;
             if (e.key === "ArrowRight") gState.keys.accel = true;
             if (e.key === "ArrowLeft") gState.keys.brake = true;
             if (e.code === "Space") {
                 e.preventDefault();
-                if (gState.running) {
-                    gState.speed = Math.max(0, gState.speed - 35);
-                    playBrakeSound();
-                } else {
-                    startMiniGame();
-                }
+                if (gState.running) { gState.speed = Math.max(0, gState.speed - 35); playBrakeSound(); }
+                else startMiniGame();
             }
         });
         window.addEventListener("keyup", e => {
             if (e.key === "ArrowRight") gState.keys.accel = false;
             if (e.key === "ArrowLeft") gState.keys.brake = false;
         });
-
         window.addEventListener("resize", () => {
-            if (!gameSection.classList.contains("hidden")) {
-                resizeGameCanvas();
-                drawGame();
-            }
+            if (!gameSection.classList.contains("hidden")) { resizeGameCanvas(); drawGame(); }
         });
 
-        // Başlanğıc yükləmə
-        renderQuestions();
-        updateWrongBadges();
-        updateSoundButtons();
-        resizeGameCanvas();
-        drawGame();
+        renderQuestions(); updateWrongBadges(); updateSoundButtons(); resizeGameCanvas(); drawGame();
     </script>
     <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Service Worker aktivdir"))
-      .catch(error => console.error(error));
-  });
-}
-</script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(() => console.log("Service Worker aktivdir"))
+                    .catch(error => console.error(error));
+            });
+        }
+    </script>
 </body>
 </html>
