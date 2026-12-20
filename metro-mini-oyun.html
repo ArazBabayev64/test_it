@@ -1649,5 +1649,14 @@
         resizeGameCanvas();
         drawGame();
     </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Service Worker aktivdir"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
